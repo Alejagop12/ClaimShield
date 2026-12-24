@@ -12,7 +12,7 @@
 ClaimShield is an AI model for US medical claims, designed to run on your own computer. You give it a claim and it returns a JSON report: the denial risk, the likely codes and what to fix first.
 
 [![Status](https://img.shields.io/badge/status-stage%201%3A%20training%20the%20model-0F9488)](#roadmap)
-[![Base model](https://img.shields.io/badge/base%20model-being%20chosen-7C3AED)](docs/1-model/choose-the-model.md)
+[![Model](https://img.shields.io/badge/model-being%20chosen-7C3AED)](docs/1-model/choose-the-model.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-2563EB)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/Alejagop12/ClaimShield?logo=github)](https://github.com/Alejagop12/ClaimShield)
 
@@ -22,7 +22,7 @@ ClaimShield is an AI model for US medical claims, designed to run on your own co
 
 ---
 
-> **There is nothing to download yet.** We are in stage 1: choosing the base model and training the first version. The results on this page are examples of the format, not measurements.
+> **There is nothing to download yet.** We are in stage 1: choosing the model and training the first version. The results on this page are examples of the format, not measurements.
 
 ## A simple example
 
@@ -153,23 +153,31 @@ flowchart TD
 
 ## The model
 
-The model is called **ClaimShield**. It is made by taking an open model, the **base**, and training it with claims. This process is called [fine-tuning](docs/3-training/how-training-works.md).
+The model is called **ClaimShield**. There are two ways to build it, and they can work together:
 
-> **Base model: being chosen.** Maria is comparing [10 candidates](docs/1-model/choose-the-model.md) by license, size, ease of training and behavior with claims. The name of the base will always appear here.
+| Path | How it learns | It is good at | Ollama and LM Studio |
+| --- | --- | --- | --- |
+| **Table model**, such as CatBoost | Asks questions about the columns, such as "was the authorization obtained?" Each tree corrects mistakes of the previous ones | The percentage, the code and the impact of each column | No. It runs inside the app |
+| **Language model**, such as Qwen or Granite | Starts from an open **base model** and learns our task with [fine-tuning](docs/3-training/how-training-works.md) | Reading notes and writing reasons | Yes |
+| **Both** | Each one learns its part | Completing the whole report | The language part |
+
+> **Being chosen.** Maria is comparing [20 options](docs/1-model/choose-the-model.md), 10 from each family, by license, size, ease of training and behavior with claims. The model and its base will always be named here.
 
 ```mermaid
 flowchart TD
-    A["Choose the base model<br/>from 10 candidates"] --> B["Prepare synthetic claims<br/>with correct answers"]
-    B --> C["Train on a free GPU<br/>Colab or Kaggle"]
+    A["Choose the model<br/>from 20 options"] --> B["Prepare synthetic claims<br/>with correct answers"]
+    B --> C["Train<br/>Computer, Colab or Kaggle"]
     C --> D["Test with claims<br/>it has never seen"]
-    D --> E{"Is it better than the base<br/>and a simple rule?"}
+    D --> E{"Is it better than<br/>a simple rule?"}
     E -->|No| B
-    E -->|Yes| F["Export as GGUF"]
-    F --> G["Publish on Hugging Face"]
-    G --> H["Use it in Ollama, LM Studio<br/>or the ClaimShield app"]
+    E -->|Yes| F["Publish on Hugging Face"]
+    F --> G["Table model:<br/>ClaimShield app"]
+    F --> H["Language model: Ollama,<br/>LM Studio and the app"]
 ```
 
 ### Where you will be able to use it
+
+Ollama and LM Studio need the language model path.
 
 | Option | For | What it gives |
 | --- | --- | --- |
@@ -208,9 +216,9 @@ This repository also teaches how to do it, from the first idea to the app. No pr
 
 | Part | What it explains |
 | --- | --- |
-| **[1. Model](docs/1-model/what-is-a-model.md)** | What weights are, [how to choose the base](docs/1-model/choose-the-model.md) and [what the report contains](docs/1-model/output-report.md) |
+| **[1. Model](docs/1-model/what-is-a-model.md)** | What weights are, [how to choose the model](docs/1-model/choose-the-model.md) and [what the report contains](docs/1-model/output-report.md) |
 | **[2. Data](docs/2-data/design-the-examples.md)** | How to design examples and use the [practice dataset](docs/2-data/practice-dataset.md) |
-| **[3. Training](docs/3-training/how-training-works.md)** | Fine-tuning, [Colab](docs/3-training/train-with-colab.md), [Kaggle](docs/3-training/train-with-kaggle.md), [charts](docs/3-training/read-the-charts.md) and [tests](docs/3-training/test-the-model.md) |
+| **[3. Training](docs/3-training/how-training-works.md)** | Fine-tuning, [tree models](docs/3-training/train-a-tree-model.md), [Colab](docs/3-training/train-with-colab.md), [Kaggle](docs/3-training/train-with-kaggle.md), [charts](docs/3-training/read-the-charts.md) and [tests](docs/3-training/test-the-model.md) |
 | **[4. Local use](docs/4-run-locally/lm-studio-and-ollama.md)** | LM Studio, Ollama and [publishing](docs/4-run-locally/publish-the-model.md) |
 | **[5. App](docs/5-app/what-the-app-does.md)** | Screens, messages and [construction](docs/5-app/how-the-app-is-built.md) |
 | **[6. Appeal letter](docs/6-appeal-letter/notes.md)** | Notes about a future model |
@@ -259,4 +267,4 @@ They are the only authors and contributors. Questions and ideas are welcome in [
 
 [Apache 2.0](LICENSE). Copyright 2026 Maria Alejandra Gómez Piedrahita and Juan Manuel Castillo Pinto.
 
-The base model, the datasets and the [X12 denial codes](https://x12.org/codes/claim-adjustment-reason-codes) keep their own licenses and terms.
+Any base model, the datasets and the [X12 denial codes](https://x12.org/codes/claim-adjustment-reason-codes) keep their own licenses and terms.

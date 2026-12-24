@@ -1,5 +1,7 @@
 # LM Studio and Ollama
 
+> This page is for **language models**. A table model such as CatBoost does not work in these programs: it runs inside the app.
+
 Both programs run ClaimShield on your computer. After the download, they do not need to send the claim to the internet.
 
 | | LM Studio | Ollama |

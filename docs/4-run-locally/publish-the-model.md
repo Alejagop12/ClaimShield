@@ -51,10 +51,10 @@ There are three different licenses. Do not mix them:
 | What | License |
 | --- | --- |
 | The code and documentation of this repository | Apache 2.0 |
-| The base model | The one of the [candidate you choose](../1-model/choose-the-model.md#the-10-candidates) |
+| The base model | The one of the [candidate you choose](../1-model/choose-the-model.md#the-20-options) |
 | The data | The one of each source. The practice dataset uses CC BY-SA 4.0 |
 
-Some base licenses add conditions to the name or the use. Llama 3.2, for example, requires the published name to begin with "Llama".
+Some base licenses add conditions to the name or the use. Llama 3.2, for example, requires the published name to begin with "Llama". MedGemma prohibits automated decisions in healthcare and insurance and asks us to pass its terms on to the users.
 
 ## How people will use it
 

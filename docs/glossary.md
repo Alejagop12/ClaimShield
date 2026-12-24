@@ -24,7 +24,9 @@
 | **Adapter** | The small group of weights trained with LoRA |
 | **Base model** | The model we start from |
 | **Batch** | The examples processed at the same time |
+| **Boosting** | Building many small trees, where each one corrects mistakes of the previous ones |
 | **Calibration** | Adjusting the percentages so they match reality |
+| **CatBoost** | A tree model that works well with categories |
 | **Checkpoint** | A saved copy during training |
 | **Data leakage** | When the input reveals the answer |
 | **Dataset** | A collection of examples |
@@ -41,7 +43,9 @@
 | **Prompt** | The text we send to the model |
 | **Quantization** | Storing the weights with fewer bits to save space |
 | **Recall** | The part of the real denials that the model finds |
+| **SHAP** | A method to measure how much each column influenced a prediction |
 | **Step** | One adjustment of the weights |
+| **Table model** | A model that learns from columns instead of text |
 | **Token** | A small piece of text |
 | **VRAM** | The memory of the GPU |
 | **Weights** | The numbers that define how a model answers |

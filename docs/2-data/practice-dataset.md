@@ -74,7 +74,7 @@ If joining the columns in a spreadsheet is difficult, ask Claude to prepare the 
 
 ## An experiment worth doing
 
-Train once with `documentation_completeness` in the input and once without it. The score will probably fall a lot without it. You will see for yourself how one column can make a model look smarter than it is.
+Train once with `documentation_completeness` and once without it. When we did it with CatBoost, the denials found fell from 100% to 25.5%. One column can make a model look much smarter than it is. [See the measurements](../1-model/choose-the-model.md#we-measured-nine-table-models)
 
 ## After practice
 

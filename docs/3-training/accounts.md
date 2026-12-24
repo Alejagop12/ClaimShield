@@ -66,4 +66,4 @@ Free Colab [does not guarantee a GPU](https://research.google.com/colaboratory/f
 
 ---
 
-← [How training works](how-training-works.md) · [All pages](../README.md) · [Train with Colab](train-with-colab.md) →
+← [Train a tree model](train-a-tree-model.md) · [All pages](../README.md) · [Train with Colab](train-with-colab.md) →

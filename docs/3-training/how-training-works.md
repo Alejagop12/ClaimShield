@@ -134,4 +134,4 @@ Training repeats an enormous number of multiplications. A normal processor does 
 
 ---
 
-← [Practice dataset](../2-data/practice-dataset.md) · [All pages](../README.md) · [Create your accounts](accounts.md) →
+← [Practice dataset](../2-data/practice-dataset.md) · [All pages](../README.md) · [Train a tree model](train-a-tree-model.md) →

@@ -11,9 +11,20 @@ A model is a program that learned from examples instead of following rules that 
 
 ClaimShield uses both. The model finds patterns and the rules check facts.
 
+## Two families of models
+
+For ClaimShield we can use two types, alone or together. You will [choose](choose-the-model.md):
+
+| Family | How it works | Example |
+| --- | --- | --- |
+| **Table models** | Many ask questions about the columns: "was the authorization obtained?" | CatBoost |
+| **Language models** | Read and write text | Qwen, Granite, Gemma |
+
+The rest of this page explains language models. Tree models have [their own page](../3-training/train-a-tree-model.md).
+
 ## What is a language model?
 
-Our model is a **language model**. Its basic job is to continue a text. It does this in small pieces called **tokens**. A token can be a word, part of a word, a number or a symbol.
+The basic job of a **language model** is to continue a text. It does this in small pieces called **tokens**. A token can be a word, part of a word, a number or a symbol.
 
 For each piece, the model gives a probability to the possible next tokens. Imagine that it has read a claim and must complete this answer:
 
@@ -47,7 +58,7 @@ This explains two important things:
 
 **Weights** are the numbers inside the model. They decide which next piece gets a high probability. They are also called *parameters*.
 
-Think of a sound mixer. Each slider changes the final sound a little. The [candidates for our project](choose-the-model.md) have between **2 and 8 billion sliders**. Nobody sets them by hand: training moves them.
+Think of a sound mixer. Each slider changes the final sound a little. The [language models we are considering](choose-the-model.md) have between **2 and 8 billion sliders**. Nobody sets them by hand: training moves them.
 
 A single weight does not mean "authorization" or "Medicare". What the model knows is spread across many weights that work together. That is why you cannot open the file and correct one fact. You correct it with better examples.
 
@@ -105,4 +116,4 @@ flowchart LR
 
 ---
 
-[All pages](../README.md) · [Choose the base model](choose-the-model.md) →
+[All pages](../README.md) · [Choose the model](choose-the-model.md) →

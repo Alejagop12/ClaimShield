@@ -1,5 +1,7 @@
 # Train with Kaggle
 
+> This page is for **language models**. For CatBoost and similar models, see [Train a tree model](train-a-tree-model.md).
+
 Kaggle lends you a GPU with a weekly quota. It is useful for longer trainings and it can keep working after you close the browser.
 
 Unlike [Colab with Unsloth Studio](train-with-colab.md), here you work with a **notebook** and some cells must be adapted. Claude can do it with you and explain each change.
@@ -44,7 +46,7 @@ The notebook includes its own example data. Run the cells in order, from top to 
 | Section | What it does | Related page |
 | --- | --- | --- |
 | Installation | Prepares the tools | |
-| Load the model | Downloads the base model | [Choose the base model](../1-model/choose-the-model.md) |
+| Load the model | Downloads the base model | [Choose the model](../1-model/choose-the-model.md) |
 | Add LoRA | Creates the small group of weights that will learn | [How training works](how-training-works.md#which-weights-are-trained) |
 | Data | Loads and formats the examples | [Design the examples](../2-data/design-the-examples.md) |
 | Train | Adjusts the weights | [Read the charts](read-the-charts.md) |

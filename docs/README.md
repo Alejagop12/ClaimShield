@@ -8,7 +8,7 @@ Read the pages in order the first time. Later, use them as a reference.
 
 ```mermaid
 flowchart TD
-    A["1. Model<br/>What it is and which base to use"] --> B["2. Data<br/>Claims with correct answers"]
+    A["1. Model<br/>What it is and which one to use"] --> B["2. Data<br/>Claims with correct answers"]
     B --> C["3. Training<br/>Teach the model and test it"]
     C --> D{"Is it better than<br/>a simple rule?"}
     D -->|"No: improve the examples"| B
@@ -23,13 +23,15 @@ flowchart TD
 | --- | --- |
 | **1. Model** | |
 | [What is a model?](1-model/what-is-a-model.md) | Explain weights, tokens and probabilities |
-| [Choose the base model](1-model/choose-the-model.md) | Compare 10 candidates, debate them and **make the decision** |
+| [Choose the model](1-model/choose-the-model.md) | Compare 20 options from two families, debate them and **make the decision** |
+| [Evaluate MedGemma](1-model/evaluate-medgemma.md) | Investigate if a medical model has a real advantage |
 | [The output report](1-model/output-report.md) | Understand every field in the JSON |
 | **2. Data** | |
 | [Design the examples](2-data/design-the-examples.md) | Write examples that teach the right lesson |
 | [Practice dataset](2-data/practice-dataset.md) | Build your first three files from public synthetic claims |
 | **3. Training** | |
 | [How training works](3-training/how-training-works.md) | Explain fine-tuning, LoRA, loss and each setting |
+| [Train a tree model](3-training/train-a-tree-model.md) | Train CatBoost and understand its decisions |
 | [Create your accounts](3-training/accounts.md) | Get access to free GPUs |
 | [Train with Colab](3-training/train-with-colab.md) | Complete your first training without programming |
 | [Train with Kaggle](3-training/train-with-kaggle.md) | Use the weekly GPU quota |

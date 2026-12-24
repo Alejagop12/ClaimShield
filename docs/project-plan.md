@@ -35,7 +35,7 @@ In Claude Code, you can begin with: *"Let's work on story M-01. Read the issue a
 
 **Goal:** Create a model that reads a synthetic claim and answers if it will probably be denied, why and what to do first.
 
-**Finished when:** ClaimShield 1.0 passes the goals written before the test, works in Ollama and LM Studio, and Maria can explain how it was made.
+**Finished when:** ClaimShield 1.0 passes the goals written before the test, runs on a normal computer, and Maria can explain how it was made.
 
 **When to begin:** Start here.
 
@@ -43,17 +43,18 @@ In Claude Code, you can begin with: *"Let's work on story M-01. Read the issue a
 | --- | --- | --- |
 | **M-01** Prepare the workspace and the accounts | What a repository and a commit are. Which service does what. Why an access token is like a password | [#2](https://github.com/Alejagop12/ClaimShield/issues/2) |
 | **M-02** Understand what a model and its weights are | What a token is. What weights are. Why a model can be wrong and sound sure | [#3](https://github.com/Alejagop12/ClaimShield/issues/3) |
-| **M-03** Choose the base model | How to read a model's page. What a license permits. How to decide with criteria and weights | [#4](https://github.com/Alejagop12/ClaimShield/issues/4) |
+| **M-03** Choose the model | The difference between a tree model and a language model. What a license permits. How to decide with criteria and weights | [#4](https://github.com/Alejagop12/ClaimShield/issues/4) |
 | **M-04** Define the output and the success goals | The difference between recall and precision. Which mistakes cost more. Which fields come from the model, the rules or the app | [#5](https://github.com/Alejagop12/ClaimShield/issues/5) |
 | **M-05** Build the practice dataset | How a table becomes training examples. What data leakage is. Why we need three separate groups | [#6](https://github.com/Alejagop12/ClaimShield/issues/6) |
-| **M-06** Complete the first training | What fine-tuning and LoRA do. What an epoch, a step and a learning rate are. How to export a model | [#7](https://github.com/Alejagop12/ClaimShield/issues/7) |
-| **M-07** Read the charts and explain the result | What the loss measures. How overfitting looks. Why we change only one thing at a time | [#8](https://github.com/Alejagop12/ClaimShield/issues/8) |
-| **M-08** Test the practice model against simple alternatives | How to calculate recall and precision. What a baseline is. Why a perfect result can be suspicious | [#9](https://github.com/Alejagop12/ClaimShield/issues/9) |
-| **M-09** Design the ClaimShield dataset | How to teach with pairs that change one detail. How to balance the situations. How to document a dataset | [#10](https://github.com/Alejagop12/ClaimShield/issues/10) |
-| **M-10** Train and compare several versions | How to design an experiment. How to control variables. Why we repeat a training with another random seed | [#11](https://github.com/Alejagop12/ClaimShield/issues/11) |
-| **M-11** Calibrate the denial percentage | The difference between a score and a probability. What calibration is. How to define low, medium and high risk | [#12](https://github.com/Alejagop12/ClaimShield/issues/12) |
-| **M-12** Run the final model in Ollama and LM Studio | What quantization does. What a chat format is. How to force a JSON structure | [#13](https://github.com/Alejagop12/ClaimShield/issues/13) |
-| **M-13** Publish ClaimShield 1.0 | What a model card contains. How to credit the base and the data. How to explain limits | [#14](https://github.com/Alejagop12/ClaimShield/issues/14) |
+| **M-06** Train a tree model with CatBoost | How a tree asks questions about the data. How each tree corrects the previous ones. How to read the importance of each column | [#42](https://github.com/Alejagop12/ClaimShield/issues/42) |
+| **M-07** Complete the first fine-tuning | What fine-tuning and LoRA do. What an epoch, a step and a learning rate are. How to export a model | [#7](https://github.com/Alejagop12/ClaimShield/issues/7) |
+| **M-08** Read the charts and explain the result | What the loss measures. How overfitting looks. Why we change only one thing at a time | [#8](https://github.com/Alejagop12/ClaimShield/issues/8) |
+| **M-09** Test the practice model against simple alternatives | How to calculate recall and precision. What a baseline is. Why a perfect result can be suspicious | [#9](https://github.com/Alejagop12/ClaimShield/issues/9) |
+| **M-10** Design the ClaimShield dataset | How to teach with pairs that change one detail. How to balance the situations. How to document a dataset | [#10](https://github.com/Alejagop12/ClaimShield/issues/10) |
+| **M-11** Train and compare several versions | How to design an experiment. How to control variables. Why we repeat a training with another random seed | [#11](https://github.com/Alejagop12/ClaimShield/issues/11) |
+| **M-12** Calibrate the denial percentage | The difference between a score and a probability. What calibration is. How to define low, medium and high risk | [#12](https://github.com/Alejagop12/ClaimShield/issues/12) |
+| **M-13** Run the final model on your computer | What quantization does. What a chat format is. How to force a JSON structure | [#13](https://github.com/Alejagop12/ClaimShield/issues/13) |
+| **M-14** Publish ClaimShield 1.0 | What a model card contains. How to credit the base and the data. How to explain limits | [#14](https://github.com/Alejagop12/ClaimShield/issues/14) |
 
 ## Epic 2: Create the desktop app for Windows and Mac
 
@@ -63,7 +64,7 @@ In Claude Code, you can begin with: *"Let's work on story M-01. Read the issue a
 
 **Finished when:** A person from billing installs the app and checks a claim without help.
 
-**When to begin:** Begin after M-12. Story A-01 and the screens in A-02 can be done before.
+**When to begin:** Begin after M-13. Story A-01 and the screens in A-02 can be done before.
 
 | Story | What you will learn | Issue |
 | --- | --- | --- |
@@ -86,7 +87,7 @@ In Claude Code, you can begin with: *"Let's work on story M-01. Read the issue a
 
 **Finished when:** The paper is submitted, its results can be repeated and both authors approved it.
 
-**When to begin:** P-01 and P-02 can begin during Epic 1. Complete P-04 before the final test in M-10.
+**When to begin:** P-01 and P-02 can begin during Epic 1. Complete P-04 before the final test in M-11.
 
 | Story | What you will learn | Issue |
 | --- | --- | --- |

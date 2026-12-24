@@ -114,7 +114,7 @@ These fields turn a prediction into something a billing team can act on.
 
 ## Decisions that need care
 
-- **`impact`:** a value such as `0.31` means that the signal increased the risk score. It needs a separate scoring model that can measure it. Until we have one, the value will be `null`. A language model asked for this number would invent it.
+- **`impact`:** a value such as `0.31` means that the signal increased the risk score. A table model, such as [CatBoost](../3-training/train-a-tree-model.md), can measure it. If ClaimShield uses only a language model, the value will be `null`. A language model asked for this number would invent it.
 - **`appeal_deadline`:** it is `null` before submission, because the time to appeal starts with the denial. When there is a denial date, a rule adds the days in `appeal_window_days`. The 180 in the example is not a general rule: each payer defines its own window.
 - **`model_confidence`:** we will not ask the model "how sure are you?" The app will calculate it from facts: whether important fields are empty, and whether this payer and procedure appeared in the training data.
 - **`risk_level`:** we can begin with low below 30, medium from 30 to 59.9, and high from 60. These limits are a proposal. They must be reviewed with test results and the real cost of a mistake.
@@ -135,4 +135,4 @@ These fields turn a prediction into something a billing team can act on.
 
 ---
 
-← [Choose the base model](choose-the-model.md) · [All pages](../README.md) · [Design the examples](../2-data/design-the-examples.md) →
+← [Evaluate MedGemma](evaluate-medgemma.md) · [All pages](../README.md) · [Design the examples](../2-data/design-the-examples.md) →

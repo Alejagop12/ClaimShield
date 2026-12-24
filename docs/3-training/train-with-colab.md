@@ -1,5 +1,7 @@
 # Train with Colab
 
+> This page is for **language models**. For CatBoost and similar models, see [Train a tree model](train-a-tree-model.md).
+
 This is the path for your first training. You will use [Unsloth Studio](https://unsloth.ai/docs/new/studio), a free visual tool, inside Google Colab. You do not need to write code.
 
 **Before you start:** [your accounts](accounts.md), your [three CSV files](../2-data/practice-dataset.md) and a [base model](../1-model/choose-the-model.md). For practice you can use any of your finalists: a practice run does not commit you to it.

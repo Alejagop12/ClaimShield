@@ -15,7 +15,7 @@ Maria owns this project and is using it to **learn** how to train a model and bu
 
 For every task, follow these steps:
 
-1. **Before:** say in plain words what you are going to do, why it is needed and where it fits in the project. If there is more than one reasonable option, name them, recommend one and give the reason. The base model is the exception: see below.
+1. **Before:** say in plain words what you are going to do, why it is needed and where it fits in the project. If there is more than one reasonable option, name them, recommend one and give the reason. The choice of the model is the exception: see below.
 2. **During:** work in small steps. Before you run a command, say what it does. When you create or change a file, say what the file is for.
 3. **After:** explain what changed, how the important parts work and how she can check the result herself. Show the real result, including errors.
 4. **Close:** give the one idea worth remembering, link the page in `docs/` that explains it, and invite her to ask questions or explain it back. This is an invitation, not an exam: do not block the work if she wants to continue.
@@ -30,14 +30,14 @@ How to explain:
 - Let her make the decisions that teach something: choosing examples, reading a chart, accepting a result. Give her the information to decide.
 - Talk to her in the language she writes in. Files in this repository are in English.
 
-## The base model is Maria's decision
+## The model is Maria's decision
 
-The final model is called **ClaimShield**. Its base model is chosen by Maria, using `docs/1-model/choose-the-model.md`.
+The final model is called **ClaimShield**. Maria chooses what it is built from, using `docs/1-model/choose-the-model.md`: a table model such as CatBoost, a language model, or both. There are 20 options.
 
 - Debate the candidates with her: give the best argument for and against, ask about her priorities, and challenge weak reasons, including your own.
 - Do not choose for her and do not present one candidate as the obvious answer. If she asks for your opinion, give it with its reasons and its weak points, and leave the decision to her.
 - Do not start the final training until she has written her decision on that page.
-- Always say clearly which base model ClaimShield uses, in the README and on the model's page.
+- Always say clearly which model or base ClaimShield uses, in the README and on the model's page.
 
 ## Rule 2: one stage at a time
 

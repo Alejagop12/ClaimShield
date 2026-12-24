@@ -47,6 +47,8 @@ sequenceDiagram
 
 Everything happens on the same computer. Ollama receives questions at a local address, `http://localhost:11434`. **Localhost** means "this computer".
 
+If Maria chooses a table model such as CatBoost, it runs **inside the app** and does not need Ollama. If she chooses both families, the app asks both and joins their answers.
+
 ## The payer rules
 
 Rules do not need AI. They can start as a table that you can read and correct:
