@@ -35,7 +35,7 @@ Hugging Face also has a field called `base_model`, which creates a visible link 
 | What it does | Estimates denial risk before a claim is sent |
 | Base model | Its name, link and license |
 | What it is not for | Automatic decisions, medical advice, or a guarantee of payment |
-| Data | Where it came from, its license and that it is synthetic |
+| Data | Every [source](../2-data/claim-sources.md) used, its license, and if it is real or synthetic |
 | Training | Method, number of examples, epochs and date |
 | Results | Your measures, the comparison and the number of test claims |
 | Known problems | Payers, codes or situations where it fails |
@@ -65,7 +65,7 @@ When it is public, Ollama will be able to download it directly from Hugging Face
 - [ ] The base model is clearly named.
 - [ ] I read its license and I follow its conditions.
 - [ ] The results come from my test and include the mistakes.
-- [ ] There is no real patient data, tokens or private paths.
+- [ ] There is no private patient data, tokens or private paths.
 - [ ] I downloaded the published file and it works.
 - [ ] The authors are only Maria and Juan.
 

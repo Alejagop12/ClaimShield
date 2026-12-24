@@ -135,4 +135,4 @@ These fields turn a prediction into something a billing team can act on.
 
 ---
 
-← [Evaluate MedGemma](evaluate-medgemma.md) · [All pages](../README.md) · [Design the examples](../2-data/design-the-examples.md) →
+← [Evaluate MedGemma](evaluate-medgemma.md) · [All pages](../README.md) · [Read the claims](../2-data/claim-sources.md) →

@@ -13,6 +13,8 @@ flowchart TD
     E --> H["Test: 15%"]
 ```
 
+Your examples are one part of the training. The other part comes from [the claim sources](claim-sources.md). Read cases there first: they show which situations you need to write.
+
 ## What one example looks like
 
 Each example is one row in a spreadsheet, with three columns.
@@ -96,7 +98,7 @@ There is no magic number. This is a practical starting plan:
 | --- | --- | --- |
 | Practice | About 1,000 from a public dataset | Learn the complete process |
 | Pilot | 300 to 500 that you designed and reviewed | See if the model learns the right cases |
-| First version | Grow where the test shows errors | Improve with a reason |
+| First version | Your examples **plus [all the sources](claim-sources.md)**, growing where validation shows errors | Learn from real cases too |
 
 A few hundred correct and varied examples can teach more than thousands of confusing ones.
 
@@ -106,7 +108,8 @@ Yes. Ask for synthetic claims for **one situation at a time**, and ask Claude to
 
 ## Checklist before training
 
-- [ ] All claims are synthetic.
+- [ ] Every claim is synthetic or comes from a [public source on our list](claim-sources.md).
+- [ ] Every row says which source it comes from.
 - [ ] Every row has the three columns.
 - [ ] The instruction is identical in every row.
 - [ ] Every output is valid JSON and has the same fields.
@@ -117,4 +120,4 @@ Yes. Ask for synthetic claims for **one situation at a time**, and ask Claude to
 
 ---
 
-← [The output report](../1-model/output-report.md) · [All pages](../README.md) · [Practice dataset](practice-dataset.md) →
+← [Read the claims](claim-sources.md) · [All pages](../README.md) · [Practice dataset](practice-dataset.md) →

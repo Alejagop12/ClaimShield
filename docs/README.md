@@ -27,6 +27,7 @@ flowchart TD
 | [Evaluate MedGemma](1-model/evaluate-medgemma.md) | Investigate if a medical model has a real advantage |
 | [The output report](1-model/output-report.md) | Understand every field in the JSON |
 | **2. Data** | |
+| [Read the claims](2-data/claim-sources.md) | Open eight sources, read real cases and know **how each one is used in the training** |
 | [Design the examples](2-data/design-the-examples.md) | Write examples that teach the right lesson |
 | [Practice dataset](2-data/practice-dataset.md) | Build your first three files from public synthetic claims |
 | **3. Training** | |
@@ -67,4 +68,4 @@ flowchart TD
 - [Common problems](troubleshooting.md): what to try when something fails.
 - **Claude:** open this repository with Claude Code. The [project rules](../CLAUDE.md) tell Claude to explain what it does and why, so you learn while you build. If an explanation is not clear, say "explain it more simply" or "give me an example with a claim".
 
-> **The safety rule for every page:** use only synthetic claims. Never upload real patient data to GitHub, Kaggle, Colab or Hugging Face.
+> **The safety rule for every page:** use only synthetic claims or the [public sources on our list](2-data/claim-sources.md). Never upload private patient data to GitHub, Kaggle, Colab or Hugging Face.

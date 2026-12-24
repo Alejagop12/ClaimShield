@@ -33,9 +33,11 @@ In Claude Code, you can begin with: *"Let's work on story M-01. Read the issue a
 
 [Open the epic (#1)](https://github.com/Alejagop12/ClaimShield/issues/1)
 
-**Goal:** Create a model that reads a synthetic claim and answers if it will probably be denied, why and what to do first.
+**Goal:** Create a model that reads a claim and answers if it will probably be denied, why and what to do first.
 
 **Finished when:** ClaimShield 1.0 passes the goals written before the test, runs on a normal computer, and Maria can explain how it was made.
+
+**Data:** the model is trained with [all the claim sources](2-data/claim-sources.md), real and synthetic.
 
 **When to begin:** Start here.
 

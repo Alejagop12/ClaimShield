@@ -1,6 +1,6 @@
 # Practice dataset
 
-For the first training, use public synthetic claims. The goal is to learn the process, not to get a good model.
+For the first training, use public synthetic claims. The goal is to learn the process, not to get a good model. ClaimShield itself is trained with [all the claim sources](claim-sources.md).
 
 We will use [DenialIQ](https://www.kaggle.com/datasets/nudratabbas/denialiq-120k-medical-claims-x12-denial-codes), a dataset on Kaggle with 120,000 synthetic claims. You need a [Kaggle account](../3-training/accounts.md) to download it.
 
@@ -78,7 +78,7 @@ Train once with `documentation_completeness` and once without it. When we did it
 
 ## After practice
 
-Replace these rows with [your own examples](design-the-examples.md), starting with CO-197. That is the work that will make ClaimShield useful.
+Continue with [your own examples](design-the-examples.md), starting with CO-197, and add [the other sources](claim-sources.md) one at a time. That is the work that will make ClaimShield useful.
 
 ---
 

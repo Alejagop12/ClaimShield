@@ -59,9 +59,18 @@ The work is organized in GitHub epics and learning stories. The map is in `docs/
 - When a story ends, write a short comment in the issue: what was done, why, what was learned and what is still open. Ask before publishing it.
 - Close a story only when its checks are complete and Maria says that she understands it.
 
-## Rule 3: no real patient data
+## Rule 3: no private patient data
 
-Use only synthetic claims in files, examples, tests, issues, Kaggle and Colab. If something looks like real patient data, stop and tell her. Never commit tokens, passwords or model files.
+Use only synthetic claims or the public sources listed in `docs/2-data/claim-sources.md` in files, examples, tests, issues, Kaggle and Colab. Never use claims from a workplace, even without names, and never try to identify a person. Respect the conditions of each source on that page, and do not commit the downloaded files. If something looks like private patient data, stop and tell her. Never commit tokens, passwords or model files.
+
+## Train with all the sources
+
+ClaimShield is trained with **all** the sources in `docs/2-data/claim-sources.md`, each one in the role described there. DenialIQ alone is only for practice.
+
+- Read real cases with Maria before preparing a source, and explain what that source teaches.
+- Keep the `source` of every row. Do not mix labels that mean different things.
+- Add one source at a time and compare in validation. If one does not help, change its role or quantity and write down the reason. Do not remove it silently.
+- Report one test result for each source, and separate real claims from synthetic ones.
 
 ## Rule 4: be honest about results
 

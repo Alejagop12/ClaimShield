@@ -75,7 +75,7 @@ A **seed** is a number that controls the random part of the training. Changing i
 
 ## Limits we already know
 
-- **Synthetic claims are not real claims.** The paper can describe the behavior with synthetic data. It cannot say that the model will reduce denials in a hospital.
+- **Synthetic claims are not real claims.** The paper must give separate results for synthetic claims and for the [real public ones](../2-data/claim-sources.md). It cannot say that the model will reduce denials in a hospital.
 - **The practice dataset has an [almost fixed rule](../2-data/practice-dataset.md#what-we-found-when-we-checked-it).** It must not be the main evidence.
 - **We write the examples and the correct answers.** Another expert must review them, because our own ideas can influence the result.
 

@@ -165,7 +165,7 @@ The model is called **ClaimShield**. There are two ways to build it, and they ca
 
 ```mermaid
 flowchart TD
-    A["Choose the model<br/>from 20 options"] --> B["Prepare synthetic claims<br/>with correct answers"]
+    A["Choose the model<br/>from 20 options"] --> B["Prepare claims from<br/>all the sources"]
     B --> C["Train<br/>Computer, Colab or Kaggle"]
     C --> D["Test with claims<br/>it has never seen"]
     D --> E{"Is it better than<br/>a simple rule?"}
@@ -174,6 +174,22 @@ flowchart TD
     F --> G["Table model:<br/>ClaimShield app"]
     F --> H["Language model: Ollama,<br/>LM Studio and the app"]
 ```
+
+### Where it learns from
+
+ClaimShield is trained with **all** these sources. Each one teaches something different.
+
+| Source | Type | What it adds |
+| --- | --- | --- |
+| [DenialIQ](https://www.kaggle.com/datasets/nudratabbas/denialiq-120k-medical-claims-x12-denial-codes) | Synthetic claims | Codes and format |
+| [Medicare CERT](https://data.cms.gov/provider-compliance/fee-for-service-error-rate-improper-payment/medicare-fee-for-service-comprehensive-error-rate-testing) | **Real** reviewed claims | Documentation and coding errors |
+| [California IMR](https://data.chhs.ca.gov/dataset/independent-medical-review-imr-determinations-trend) | **Real** denials with text | Clinical reasons and evidence |
+| [Marketplace transparency](https://www.cms.gov/marketplace/resources/data/public-use-files) | **Real** totals | How frequent each reason is |
+| [Revenue Cycle Management](https://www.kaggle.com/datasets/yekahaaagayeham/revenue-cycle-management-us-healthcare) | Billing records, origin to be confirmed | Denial reasons in billing |
+| [DE-SynPUF](https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf) | Synthetic Medicare claims | Structure and variety |
+| [NCCI edits](https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits) and [Coverage Database](https://www.cms.gov/medicare-coverage-database/search.aspx) | Official rules | Exact examples of what is allowed |
+
+**[Read the cases and see how each source is used](docs/2-data/claim-sources.md)**
 
 ### Where you will be able to use it
 
@@ -246,7 +262,7 @@ The work is divided into epics and small stories. Each story explains **what** i
 
 ## Privacy and limits
 
-- **Use only synthetic claims** in this repository, its issues, Kaggle, Colab and Hugging Face.
+- **Use only synthetic claims or the [public sources on our list](docs/2-data/claim-sources.md).** Private claims never go in this repository, its issues, Kaggle, Colab or Hugging Face.
 - The app is designed to process the claim on your computer, without sending it to a cloud service.
 - ClaimShield helps a person decide what to check. It does not replace a certified coder, the payer's rules or medical judgment, and it does not guarantee payment.
 

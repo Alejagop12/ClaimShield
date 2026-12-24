@@ -29,6 +29,8 @@
 | **CatBoost** | A tree model that works well with categories |
 | **Checkpoint** | A saved copy during training |
 | **Data leakage** | When the input reveals the answer |
+| **AUC** | How often the model gives a higher risk to the claim that has the problem. 0.50 is a coin toss and 1.00 is perfect |
+| **CERT** | The Medicare program that reviews a sample of claims to find payment errors |
 | **Dataset** | A collection of examples |
 | **Epoch** | A complete pass through the examples |
 | **Fine-tuning** | Training an existing model for a specific task |
