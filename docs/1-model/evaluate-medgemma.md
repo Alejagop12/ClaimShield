@@ -103,4 +103,4 @@ Can we accept the license conditions?
 
 ---
 
-← [Choose the model](choose-the-model.md) · [All pages](../README.md) · [The output report](output-report.md) →
+← [Choose the model](choose-the-model.md) · [All pages](../README.md) · [What the model receives](what-the-model-receives.md) →

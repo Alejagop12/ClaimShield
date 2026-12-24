@@ -138,7 +138,7 @@ The app must never fill in a missing result with an invented one.
 
 | Included | For later | Reason to wait |
 | --- | --- | --- |
-| Paste text or open a JSON file | PDF and scanned claims | Reading documents is a different problem |
+| Paste text or open a JSON file, and mark [which documents exist](../1-model/what-the-model-receives.md) | PDF and scanned claims | Reading documents is a different problem |
 | One claim at a time | Several claims, [ordered by money](#order-the-work-by-money) | First we must trust one result |
 | Summary and JSON | Dashboards | They need stored data |
 | Copy and save | [The payer's answer](#learn-from-the-payers-answer), only if the person wants | It stores information, so it needs clear rules |

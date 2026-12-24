@@ -23,6 +23,8 @@ We downloaded and examined sources 1 to 5 and a part of source 6 on December 24,
 
 ## Start by reading
 
+**Is this your first time?** Begin with [two real cases, explained](two-real-cases.md).
+
 Read before you train. Begin with these two sources, because their cases are real.
 
 ### Read a California case
@@ -106,12 +108,14 @@ We calculated these numbers from the 2027 file, which contains data from 2025. T
 | --- | --- | --- | --- |
 | 1. DenialIQ | Payer, procedure, diagnosis, authorization | Outcome, code and reason | `outcome`, `denial_reason_code`, `denial_category` |
 | 2. CERT | Part, DRG, procedure, provider type, type of bill | Error or no error, and its type | `Review Decision`, `Error Code` |
-| 3. California IMR | Diagnosis, treatment, age range, type of review | Decision and a short reason taken from `Findings` | `Determination` and `Findings`: 99.8% of the texts since 2020 reveal the decision |
+| 3. California IMR | Diagnosis, treatment, age range, type of review, and the **facts** of the patient's history taken from `Findings` | The decision and the reasons, based on those facts | `Determination`, and the **conclusion** inside `Findings`: 99.8% of the texts since 2020 reveal the decision |
 | 5. Revenue Cycle | Payer, place, procedure, modifier, charge | Denied or not, CARC and category | CARC, RARC, denial category, payments |
 | 6. DE-SynPUF | Diagnosis, procedure, year | Result of the line | Processing code and paid amounts |
 | 7 and 8. Rules | A synthetic claim that follows or breaks one rule | The rule and the correction | The name of the rule |
 
 Source 4 does not create rows. It decides the **mixture**: how many examples of each reason we include.
+
+[See this step by step with two real cases](two-real-cases.md).
 
 ## Three words that are not the same
 
@@ -231,4 +235,4 @@ Training with random answers teaches the model to guess.
 
 ---
 
-← [The output report](../1-model/output-report.md) · [All pages](../README.md) · [Cover the denial reasons](denial-reasons.md) →
+← [The output report](../1-model/output-report.md) · [All pages](../README.md) · [Two real cases](two-real-cases.md) →

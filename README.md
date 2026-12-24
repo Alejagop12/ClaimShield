@@ -66,6 +66,8 @@ A claim for a knee replacement. The payer requires prior authorization, and nobo
 
 **Where it comes from:** [DenialIQ: 120K Medical Claims](https://www.kaggle.com/datasets/nudratabbas/denialiq-120k-medical-claims-x12-denial-codes) on Kaggle, a public dataset of synthetic claims ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). We selected some of its columns and replaced the long identifier `5cb084ef-93e6-4fb8-83b9-9db92446bd87` with a short one. No real patient is involved.
 
+**What about the medical documents?** The model does not receive them in the first version. It receives the claim data and tells you which document to look for. [See exactly what goes in](docs/1-model/what-the-model-receives.md), or follow [two real cases](docs/2-data/two-real-cases.md).
+
 ### 2. How we ask
 
 ```text

@@ -99,4 +99,4 @@ Publish the progress, even when it is low:
 
 ---
 
-← [Read the claims](claim-sources.md) · [All pages](../README.md) · [Design the examples](design-the-examples.md) →
+← [Two real cases](two-real-cases.md) · [All pages](../README.md) · [Design the examples](design-the-examples.md) →

@@ -27,9 +27,11 @@ flowchart TD
 | [What is a model?](1-model/what-is-a-model.md) | Explain weights, tokens and probabilities |
 | [Choose the model](1-model/choose-the-model.md) | Compare 20 options from two families, debate them and **make the decision** |
 | [Evaluate MedGemma](1-model/evaluate-medgemma.md) | Investigate if a medical model has a real advantage |
+| [What the model receives](1-model/what-the-model-receives.md) | Know what goes in, and what happens with the medical documents |
 | [The output report](1-model/output-report.md) | Understand every field in the JSON |
 | **2. Data** | |
 | [Read the claims](2-data/claim-sources.md) | Open eight sources, read real cases and know **how each one is used in the training** |
+| [Two real cases](2-data/two-real-cases.md) | Follow two real claims from the original file to the answer |
 | [Cover the denial reasons](2-data/denial-reasons.md) | See the map of reasons and decide the order to teach them |
 | [Design the examples](2-data/design-the-examples.md) | Write examples that teach the right lesson |
 | [Practice dataset](2-data/practice-dataset.md) | Build your first three files from public synthetic claims |

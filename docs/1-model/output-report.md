@@ -147,4 +147,4 @@ If a reason has no proof in the claim or in a rule, the app must not show it as 
 
 ---
 
-← [Evaluate MedGemma](evaluate-medgemma.md) · [All pages](../README.md) · [Read the claims](../2-data/claim-sources.md) →
+← [What the model receives](what-the-model-receives.md) · [All pages](../README.md) · [Read the claims](../2-data/claim-sources.md) →
