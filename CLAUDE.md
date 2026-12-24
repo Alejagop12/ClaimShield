@@ -63,6 +63,14 @@ The work is organized in GitHub epics and learning stories. The map is in `docs/
 
 Use only synthetic claims or the public sources listed in `docs/2-data/claim-sources.md` in files, examples, tests, issues, Kaggle and Colab. Never use claims from a workplace, even without names, and never try to identify a person. Respect the conditions of each source on that page, and do not commit the downloaded files. If something looks like private patient data, stop and tell her. Never commit tokens, passwords or model files.
 
+## The goal: a model that people want to support
+
+Read `docs/stand-out.md`. The focus is the claim: find the risk, explain it and help to fix it. The letter and other features come later.
+
+- Cover as many denial reasons as possible, following `docs/2-data/denial-reasons.md`. CO-197 is only an example.
+- Say clearly which reasons were not checked.
+- Never say that ClaimShield is the first, the only or the best. Show the proof and the limits.
+
 ## Train with all the sources
 
 ClaimShield is trained with **all** the sources in `docs/2-data/claim-sources.md`, each one in the role described there. DenialIQ alone is only for practice.

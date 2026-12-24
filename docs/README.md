@@ -4,6 +4,8 @@ These pages explain how ClaimShield is built, from the first idea to the app. Th
 
 **Ready to work?** Open the [project plan](project-plan.md). It divides everything into small stories that tell you what to do and why.
 
+**Want to know where we are going?** Read [how ClaimShield can stand out](stand-out.md): the idea, ten improvements and the demonstration.
+
 Read the pages in order the first time. Later, use them as a reference.
 
 ```mermaid
@@ -28,6 +30,7 @@ flowchart TD
 | [The output report](1-model/output-report.md) | Understand every field in the JSON |
 | **2. Data** | |
 | [Read the claims](2-data/claim-sources.md) | Open eight sources, read real cases and know **how each one is used in the training** |
+| [Cover the denial reasons](2-data/denial-reasons.md) | See the map of reasons and decide the order to teach them |
 | [Design the examples](2-data/design-the-examples.md) | Write examples that teach the right lesson |
 | [Practice dataset](2-data/practice-dataset.md) | Build your first three files from public synthetic claims |
 | **3. Training** | |

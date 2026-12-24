@@ -2,27 +2,38 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/claimshield-logo-dark.png">
-  <img alt="ClaimShield, medical claims AI" src="docs/assets/claimshield-logo-light.png" width="460">
+  <img alt="ClaimShield, medical claims AI" src="docs/assets/claimshield-logo-light.png" width="380">
 </picture>
 
-<h1>ClaimShield</h1>
+<h1>Why might this claim be denied?</h1>
 
-### Find out why a medical claim may be denied before you send it.
+ClaimShield is an open project to help U.S. medical billing teams find denial risks<br>
+and fix them **before** sending a claim, on their own computer.
 
-ClaimShield is an AI model for US medical claims, designed to run on your own computer. You give it a claim and it returns a JSON report: the denial risk, the likely codes and what to fix first.
-
-[![Status](https://img.shields.io/badge/status-stage%201%3A%20training%20the%20model-0F9488)](#roadmap)
-[![Model](https://img.shields.io/badge/model-being%20chosen-7C3AED)](docs/1-model/choose-the-model.md)
-[![License](https://img.shields.io/badge/license-Apache--2.0-2563EB)](LICENSE)
+[![Stage](https://img.shields.io/badge/stage-model%20selection-0D766F)](docs/1-model/choose-the-model.md)
+[![Data](https://img.shields.io/badge/data-8%20sources-285F95)](docs/2-data/claim-sources.md)
+[![License](https://img.shields.io/badge/license-Apache--2.0-475569)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/Alejagop12/ClaimShield?logo=github)](https://github.com/Alejagop12/ClaimShield)
 
-[Example](#a-simple-example) · [Report fields](#what-each-field-means) · [How it works](#how-it-works) · [The model](#the-model) · [App](#the-windows-and-mac-app) · [Roadmap](#roadmap) · **[Learn step by step](docs/README.md)** · **[Project plan](docs/project-plan.md)**
+**[Example](#a-simple-example)** · **[What makes it different](#what-will-make-it-different)** · **[How we will test it](#how-we-will-test-it)** · **[Roadmap](#roadmap)** · **[Learn step by step](docs/README.md)** · **[Support it](#support-the-project)**
 
 </div>
 
----
+![Synthetic example for claim CLM-000123. Prior authorization is required but missing. The report suggests requesting it, shows 23,649.77 dollars at risk and asks for a human review.](docs/assets/claim-review.png)
 
-> **There is nothing to download yet.** We are in stage 1: choosing the model and training the first version. The results on this page are examples of the format, not measurements.
+> **Research stage.** We are comparing [20 model options](docs/1-model/choose-the-model.md). There is no model or app to download yet. The scores on this page show the format of the report. They are not measurements.
+
+## What will make it different
+
+| Our promise | The proof we will publish |
+| --- | --- |
+| **Tested with real claims** | Results with public claims from the newest years, separate for each source |
+| **Many denial reasons, not only one** | A [table of the reasons](docs/2-data/denial-reasons.md) it detects and the ones it does not |
+| **Explains and proves** | Each reason points to a field or a sentence in the claim |
+| **Says when it does not know** | It lists what was not checked and asks a person to review unclear cases |
+| **The claim stays with you** | The app works with the internet disconnected |
+
+These are goals, and each one stays open until its proof is public. [See the complete idea and ten improvements](docs/stand-out.md)
 
 ## A simple example
 
@@ -53,7 +64,7 @@ A claim for a knee replacement. The payer requires prior authorization, and nobo
 }
 ```
 
-**Where it comes from:** [DenialIQ: 120K Medical Claims](https://www.kaggle.com/datasets/nudratabbas/denialiq-120k-medical-claims-x12-denial-codes) on Kaggle, a public dataset of synthetic claims (CC BY-SA 4.0). We selected some of its columns and replaced the long identifier `5cb084ef-93e6-4fb8-83b9-9db92446bd87` with a short one. No real patient is involved.
+**Where it comes from:** [DenialIQ: 120K Medical Claims](https://www.kaggle.com/datasets/nudratabbas/denialiq-120k-medical-claims-x12-denial-codes) on Kaggle, a public dataset of synthetic claims ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). We selected some of its columns and replaced the long identifier `5cb084ef-93e6-4fb8-83b9-9db92446bd87` with a short one. No real patient is involved.
 
 ### 2. How we ask
 
@@ -107,9 +118,9 @@ Review this medical claim before submission. Will the payer deny it? Answer only
 
 In plain words: *this claim will probably be denied because the authorization is missing. There are $23,649.77 at risk. Request the authorization before sending it.*
 
-In the dataset, this claim was denied with code CO-16. The dataset does not use CO-197, the specific code for missing authorization, so we will teach it with [our own examples](docs/2-data/design-the-examples.md).
+The dataset records this claim with code CO-16. It does not use CO-197, the specific code for missing authorization, so we will teach it with [our own examples](docs/2-data/design-the-examples.md).
 
-## What each field means
+### What each field means
 
 | Field | Type | Why it matters |
 | --- | --- | --- |
@@ -133,51 +144,35 @@ In the dataset, this claim was denied with code CO-16. The dataset does not use 
 
 ## How it works
 
-The model does not do everything. Each part of the report comes from the component that can do it well.
+The model does not do everything. Rules check exact facts, and the model estimates what a rule cannot decide.
 
 ```mermaid
 flowchart TD
-    A["Claim"] --> B{"Is the minimum<br/>data present?"}
-    B -->|No| C["Show the missing fields"]
-    B -->|Yes| D["ClaimShield model<br/>Finds patterns: result, codes,<br/>reasons and action"]
-    B -->|Yes| E["Payer rules<br/>Check facts: required fields<br/>and time limits"]
-    D --> F["Join both answers"]
-    E --> F
-    F --> G["Add the percentage, amount,<br/>date, hash and version"]
-    G --> H{"Is it unclear, or do the<br/>model and rules disagree?"}
-    H -->|Yes| I["Mark it for human review"]
-    H -->|No| J["Ready to use"]
-    I --> K["JSON report"]
-    J --> K
+    A["Check the claim fields"] -->|Incomplete| B["Ask for the missing fields"]
+    A -->|Complete| C["ClaimShield model<br/>Estimates the risk, codes and reasons"]
+    A -->|Complete| D["Rules<br/>Check codes, dates and limits"]
+    C --> E{"Uncertain, or do the<br/>model and rules disagree?"}
+    D --> E
+    E -->|Yes| F["Ask a person to review"]
+    E -->|No| G["Prepare the report"]
+    F --> H["Summary and JSON"]
+    G --> H
 ```
 
-## The model
+There are two ways to build the model, and they can work together:
 
-The model is called **ClaimShield**. There are two ways to build it, and they can work together:
+| Path | It is good at | Where it runs |
+| --- | --- | --- |
+| **Table model**, such as CatBoost | The percentage, the code and the impact of each column | Inside the app |
+| **Language model**, such as Qwen or Granite, with [fine-tuning](docs/3-training/how-training-works.md) | Reading notes and writing reasons | [Ollama, LM Studio](docs/4-run-locally/lm-studio-and-ollama.md) and the app |
 
-| Path | How it learns | It is good at | Ollama and LM Studio |
-| --- | --- | --- | --- |
-| **Table model**, such as CatBoost | Asks questions about the columns, such as "was the authorization obtained?" Each tree corrects mistakes of the previous ones | The percentage, the code and the impact of each column | No. It runs inside the app |
-| **Language model**, such as Qwen or Granite | Starts from an open **base model** and learns our task with [fine-tuning](docs/3-training/how-training-works.md) | Reading notes and writing reasons | Yes |
-| **Both** | Each one learns its part | Completing the whole report | The language part |
+**Maria is choosing** from [20 options](docs/1-model/choose-the-model.md). The model is called ClaimShield, and its base will always be named here.
 
-> **Being chosen.** Maria is comparing [20 options](docs/1-model/choose-the-model.md), 10 from each family, by license, size, ease of training and behavior with claims. The model and its base will always be named here.
+The [Windows and Mac app](docs/5-app/what-the-app-does.md) will open a claim, show what to fix next to its JSON, and save the report. **The first version has no username or password.**
 
-```mermaid
-flowchart TD
-    A["Choose the model<br/>from 20 options"] --> B["Prepare claims from<br/>all the sources"]
-    B --> C["Train<br/>Computer, Colab or Kaggle"]
-    C --> D["Test with claims<br/>it has never seen"]
-    D --> E{"Is it better than<br/>a simple rule?"}
-    E -->|No| B
-    E -->|Yes| F["Publish on Hugging Face"]
-    F --> G["Table model:<br/>ClaimShield app"]
-    F --> H["Language model: Ollama,<br/>LM Studio and the app"]
-```
+## Where it learns from
 
-### Where it learns from
-
-ClaimShield is trained with **all** these sources. Each one teaches something different.
+ClaimShield is trained with **all** these sources, each one in its own role. DenialIQ alone is only for practice.
 
 | Source | Type | What it adds |
 | --- | --- | --- |
@@ -189,80 +184,49 @@ ClaimShield is trained with **all** these sources. Each one teaches something di
 | [DE-SynPUF](https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf) | Synthetic Medicare claims | Structure and variety |
 | [NCCI edits](https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits) and [Coverage Database](https://www.cms.gov/medicare-coverage-database/search.aspx) | Official rules | Exact examples of what is allowed |
 
+One condition is open: the Revenue Cycle data will be part of a published model only if [its origin is confirmed](docs/2-data/claim-sources.md#why-we-must-ask-about-source-5).
+
 **[Read the cases and see how each source is used](docs/2-data/claim-sources.md)**
 
-### Where you will be able to use it
+## How we will test it
 
-Ollama and LM Studio need the language model path.
+**Can ClaimShield find more problems than a simple rule, without too many false alarms?**
 
-| Option | For | What it gives |
-| --- | --- | --- |
-| **ClaimShield app**, Windows and Mac | Billing teams | The complete report |
-| **Ollama** | Automations and developers | The model's short answer, from a terminal or an API |
-| **LM Studio** | Trying the model in a chat window | The model's short answer |
-
-The short answer contains the result, codes, reasons, evidence and action. The app adds the rest. [See how to use both programs](docs/4-run-locally/lm-studio-and-ollama.md).
-
-## The Windows and Mac app
-
-You paste a claim or open a file, and the result appears next to its JSON. **The first version has no username or password.**
-
-```text
-┌────────────────────────────┬─────────────────────────────────┐
-│  HIGH RISK                 │  JSON                  [ Copy ] │
-│  82.4%                     │  {                              │
-│  $23,649.77 at risk        │    "claim_id": "CLM-000123",    │
-│                            │    "denial_probability": 82.4,  │
-│  DO THIS FIRST             │    "risk_level": "high",        │
-│  Request prior             │    "probable_codes": [          │
-│  authorization             │      ...                        │
-│                            │    ],                           │
-│  CO-197  ████████░░░  64%  │    ...                          │
-│  CO-16   ███░░░░░░░░  21%  │  }                              │
-│                            │                                 │
-│  ⚠ A person should review  │                   [ Save JSON ] │
-└────────────────────────────┴─────────────────────────────────┘
-```
-
-[All the screens and messages](docs/5-app/what-the-app-does.md) · [How it will be built](docs/5-app/how-the-app-is-built.md)
-
-## Learn step by step
-
-This repository also teaches how to do it, from the first idea to the app. No programming experience is needed to begin.
-
-| Part | What it explains |
+| Question | How we will check it |
 | --- | --- |
-| **[1. Model](docs/1-model/what-is-a-model.md)** | What weights are, [how to choose the model](docs/1-model/choose-the-model.md) and [what the report contains](docs/1-model/output-report.md) |
-| **[2. Data](docs/2-data/design-the-examples.md)** | How to design examples and use the [practice dataset](docs/2-data/practice-dataset.md) |
-| **[3. Training](docs/3-training/how-training-works.md)** | Fine-tuning, [tree models](docs/3-training/train-a-tree-model.md), [Colab](docs/3-training/train-with-colab.md), [Kaggle](docs/3-training/train-with-kaggle.md), [charts](docs/3-training/read-the-charts.md) and [tests](docs/3-training/test-the-model.md) |
-| **[4. Local use](docs/4-run-locally/lm-studio-and-ollama.md)** | LM Studio, Ollama and [publishing](docs/4-run-locally/publish-the-model.md) |
-| **[5. App](docs/5-app/what-the-app-does.md)** | Screens, messages and [construction](docs/5-app/how-the-app-is-built.md) |
-| **[6. Appeal letter](docs/6-appeal-letter/notes.md)** | Notes about a future model |
-| **[7. Scientific paper](docs/7-paper/plan-the-paper.md)** | How to turn the trainings into evidence |
+| Does the model add value? | Compare it with simple rules and with other open models |
+| Does it work with real claims? | Test it with public claims from years that it never saw |
+| Which mistakes matter? | Count the missed denials and the false alarms for each reason |
+| Can a team use the report? | Check the action, the code, the evidence and the JSON |
+| Is the percentage true? | Show it only after comparing it with real results |
 
-[Complete map](docs/README.md) · [Glossary](docs/glossary.md) · [Common problems](docs/troubleshooting.md)
+Our [review of the practice data](docs/2-data/practice-dataset.md#what-we-found-when-we-checked-it) shows why this matters: one column almost decides the result, so a high score there would say little about real claims. [Read the test plan](docs/3-training/test-the-model.md)
 
 ## Roadmap
 
-```mermaid
-flowchart TD
-    A["Epic 1: Denial risk model<br/>NOW"] --> B["Epic 2: Windows and Mac app"]
-    A --> C["Epic 3: Scientific paper"]
-    B --> D["Epic 4: Appeal letter model"]
-```
-
-The work is divided into epics and small stories. Each story explains **what** is done, **why**, and what can be learned from it. [See the complete plan](docs/project-plan.md).
-
-| Epic | It is finished when |
+| Work | Status |
 | --- | --- |
-| **1. Denial risk model** | It passes our test and works in Ollama and LM Studio |
-| **2. App** | A person from billing can check a claim without help |
-| **3. Scientific paper** | The results can be repeated by others and the paper is submitted |
-| **4. Appeal letter** | An expert can approve a draft in which every fact has evidence |
+| [Denial risk model · #1](https://github.com/Alejagop12/ClaimShield/issues/1) | **Now.** Read the sources, choose the model, train and test |
+| [Windows and Mac app · #15](https://github.com/Alejagop12/ClaimShield/issues/15) | **Planned.** After the model passes its test |
+| [Scientific paper · #26](https://github.com/Alejagop12/ClaimShield/issues/26) | **Planned.** Methods and results that others can repeat |
+| [Appeal letter · #35](https://github.com/Alejagop12/ClaimShield/issues/35) | **Later.** Drafts that an expert can verify |
+
+This is also a study repository. Each story explains **what** is done, **why**, and what can be learned from it.
+
+[Project plan](docs/project-plan.md) · [Learn step by step](docs/README.md) · [Glossary](docs/glossary.md) · [Common problems](docs/troubleshooting.md)
+
+## Support the project
+
+| If you are | You can help by |
+| --- | --- |
+| A billing or coding specialist | [Telling us a denial reason](https://github.com/Alejagop12/ClaimShield/issues/new) that ClaimShield should know, with a fictional claim |
+| A researcher | Suggesting a public source or questioning our method |
+| A clinic or a developer | Telling us what the report needs to be useful in your work |
+| Interested in the idea | Adding a star and sharing it |
 
 ## Privacy and limits
 
-- **Use only synthetic claims or the [public sources on our list](docs/2-data/claim-sources.md).** Private claims never go in this repository, its issues, Kaggle, Colab or Hugging Face.
+- **Use only synthetic claims or the [public sources on our list](docs/2-data/claim-sources.md).** Private claims never go in this repository, its issues, Kaggle, Colab or Hugging Face, even with the names removed.
 - The app is designed to process the claim on your computer, without sending it to a cloud service.
 - ClaimShield helps a person decide what to check. It does not replace a certified coder, the payer's rules or medical judgment, and it does not guarantee payment.
 
@@ -277,7 +241,7 @@ The work is divided into epics and small stories. Each story explains **what** i
 
 </div>
 
-They are the only authors and contributors. Questions and ideas are welcome in [Issues](https://github.com/Alejagop12/ClaimShield/issues). Use only fictional claims.
+Maria and Juan are the only authors and contributors. Questions and ideas are welcome in [Issues](https://github.com/Alejagop12/ClaimShield/issues). Use only fictional claims.
 
 ## License
 

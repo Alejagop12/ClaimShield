@@ -57,6 +57,8 @@ There is also **no percentage** in the examples. A past claim tells us that it w
 
 ## Situations to include
 
+This is the starting list. The goal is to [cover as many denial reasons as possible](denial-reasons.md), so it must grow.
+
 | Situation | Likely code | What the model should learn |
 | --- | --- | --- |
 | Authorization required and missing | CO-197 | Ask for the authorization |
@@ -120,4 +122,4 @@ Yes. Ask for synthetic claims for **one situation at a time**, and ask Claude to
 
 ---
 
-← [Read the claims](claim-sources.md) · [All pages](../README.md) · [Practice dataset](practice-dataset.md) →
+← [Cover the denial reasons](denial-reasons.md) · [All pages](../README.md) · [Practice dataset](practice-dataset.md) →

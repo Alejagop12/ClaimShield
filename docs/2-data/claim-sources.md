@@ -98,7 +98,7 @@ Source 4 changes how we must design the examples. In 2025, 136 insurers received
 
 We calculated these numbers from the 2027 file, which contains data from 2025. The reasons come from the plans that reported them.
 
-**What it means:** CO-197 is a good first case, but a model that only knows prior authorization would miss most denials. And there is a gap: DenialIQ has no CO-197, and in source 5 we found only 14 rows for missing authorization. [Your own examples](design-the-examples.md) must cover it.
+**What it means:** a model that only knows prior authorization would miss most denials. ClaimShield must [cover as many reasons as possible](denial-reasons.md). There is also a gap: DenialIQ has no CO-197, and in source 5 we found only 14 rows for missing authorization. [Your own examples](design-the-examples.md) must cover it.
 
 ## From a source to a training example
 
@@ -161,21 +161,57 @@ We trained a quick CatBoost with each source. The measure is **AUC**: take one c
 | --- | --- | --- | --- |
 | 3. California IMR | Will the denial be overturned? | 5,991 cases, 2024 to 2026 | 0.72 |
 | 5. Revenue Cycle | Will the service be denied? | Patients not used in training | 0.69 |
-| 2. CERT | Will the claim have an error? | 75,029 claims, 2025 and 2026 | 0.68 |
+| 2. CERT | Will the claim have an error? | 75,029 claims, 2025 and 2026 | 0.72 |
 | 6. DE-SynPUF | Will the line not be allowed? | Patients not used in training, one part of the file | 0.55 |
 
-In CERT, 18.8% of the claims had an error. Among the 10% with the highest risk, 37.4% did: twice as many. That is useful for deciding what to review first, and it is far from perfect.
+In CERT, 18.8% of the claims had an error. Among the 10% with the highest risk, 45.8% did: more than twice as many. That is useful for deciding what to review first, and it is far from perfect.
 
 These are first measurements with one run each, not the results of ClaimShield. They say two things: **real claims contain something to learn, and they are much harder than DenialIQ.** DE-SynPUF has almost no signal, so its role is to teach structure and variety, not results.
+
+### Recent data teaches more
+
+We trained the same model with claims from different years and always tested it with 2026:
+
+| Trained with | AUC in 2026 |
+| --- | --- |
+| 2012 to 2014 | 0.57 |
+| 2016 to 2018 | 0.60 |
+| 2020 to 2022 | 0.66 |
+| **2023 to 2025** | **0.72** |
+
+Rules, codes and habits change. **More data is not always better: recent data matters more**, and the model must be trained again when new files are published.
 
 ## Before you use the data
 
 - **Sources 2, 3 and 4 are public government data.** They do not include names. Never try to discover who a person is.
 - **California IMR has no license on its page.** Check its terms before you publish its texts or a dataset made from them.
-- **Source 5 needs one step first.** The license says MIT, but there is no description. Ask the author on Kaggle where the data comes from. Until there is an answer, use it only in private experiments. Always delete `Patient Number` before training.
+- **Source 5 needs one step first:** [ask where it comes from](#why-we-must-ask-about-source-5). Always delete `Patient Number` before training.
 - **Sources 7 and 8 include CPT codes**, which belong to the American Medical Association. Read and accept the terms on the download page.
 - **Do not publish the downloaded files in this repository.** Keep them in a folder called `data`, which Git ignores here. Write down the link, the date and the steps to prepare them.
 - **Claims from your work are different.** They are private and must never be used here, even without the name.
+
+### Why we must ask about source 5
+
+The Revenue Cycle page on Kaggle has no description. We do not know if the claims are real, changed or invented. The hospital names look fictitious and the amounts have many decimals, as if somebody had changed them. Those are signs, not proof.
+
+| If the data is | The risk |
+| --- | --- |
+| Real, without permission or protection | We could expose people and use private medical data |
+| Invented | The model could learn patterns that do not exist |
+
+The MIT license does not solve this. It says that the person who uploaded the file allows its use. It does not prove that they had the right to share it.
+
+| Until we have an answer | |
+| --- | --- |
+| **Yes** | Read it, learn the denial reasons, and experiment in a private notebook |
+| **No** | Publish its rows, or publish a model trained with it |
+
+You can send this in the **Discussion** tab of the dataset:
+
+> *Hello. I would like to use this dataset in an open study project. Is the data real or synthetic? If it is real, how were the patients' identities protected, and do you have permission to share it? Thank you.*
+
+- **If the answer is clear and safe,** write it down with the date and use the data in the final training.
+- **If there is no answer,** keep it out of the published model and write down the reason. The other sources and your own examples must cover those reasons.
 
 ## Reviewed and left out
 
@@ -195,4 +231,4 @@ Training with random answers teaches the model to guess.
 
 ---
 
-← [The output report](../1-model/output-report.md) · [All pages](../README.md) · [Design the examples](design-the-examples.md) →
+← [The output report](../1-model/output-report.md) · [All pages](../README.md) · [Cover the denial reasons](denial-reasons.md) →

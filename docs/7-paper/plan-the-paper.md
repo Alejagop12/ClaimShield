@@ -39,6 +39,17 @@ These are ideas to debate. Maria and Juan will choose.
 
 Question 3 is related to a doubt you will have when you [choose the base model](../1-model/choose-the-model.md). A practical doubt can be a good research question.
 
+## Begin by reading these
+
+| Work | Why it matters to us |
+| --- | --- |
+| [HICRIC](https://arxiv.org/abs/2508.03718) | It predicts the result of real appeals, with cases from California and New York |
+| [InsClaimBench](https://arxiv.org/abs/2610.09671) | It tests language models with insurance claims, step by step |
+| [Deep Claim](https://arxiv.org/abs/2007.06229) | It predicts the payer's answer with private claims from two health systems |
+| [ClaimGuard-AI](https://github.com/priyanshshahh/ClaimGuard-AI) | An open project, not a paper, trained with Medicare CERT |
+
+For each one, write: what question it answers, which data it uses and what it does not solve.
+
 ## The parts
 
 | Part | The question it answers | When to write it |

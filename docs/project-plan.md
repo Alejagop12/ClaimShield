@@ -29,6 +29,8 @@ flowchart TD
 
 In Claude Code, you can begin with: *"Let's work on story M-01. Read the issue and explain it to me before doing anything."*
 
+To remember the final goal, read [how ClaimShield can stand out](stand-out.md).
+
 ## Epic 1: Train the ClaimShield denial risk model
 
 [Open the epic (#1)](https://github.com/Alejagop12/ClaimShield/issues/1)
@@ -57,6 +59,7 @@ In Claude Code, you can begin with: *"Let's work on story M-01. Read the issue a
 | **M-12** Calibrate the denial percentage | The difference between a score and a probability. What calibration is. How to define low, medium and high risk | [#12](https://github.com/Alejagop12/ClaimShield/issues/12) |
 | **M-13** Run the final model on your computer | What quantization does. What a chat format is. How to force a JSON structure | [#13](https://github.com/Alejagop12/ClaimShield/issues/13) |
 | **M-14** Publish ClaimShield 1.0 | What a model card contains. How to credit the base and the data. How to explain limits | [#14](https://github.com/Alejagop12/ClaimShield/issues/14) |
+| **M-15** Show ClaimShield and ask for support | How to turn a technical result into a clear story. How to compare with other projects honestly. How to answer difficult questions | [#43](https://github.com/Alejagop12/ClaimShield/issues/43) |
 
 ## Epic 2: Create the desktop app for Windows and Mac
 
