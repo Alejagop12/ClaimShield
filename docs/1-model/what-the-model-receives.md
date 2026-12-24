@@ -9,7 +9,7 @@ Think of a person who checks a form before it is sent. They see the form and ask
 | What | Example | Is it necessary? | Who can use it |
 | --- | --- | --- | --- |
 | **1. The claim data** | Payer, procedure, diagnosis, amount, authorization | Yes | Table model and language model |
-| **2. Which documents exist** | Physician order: yes. Authorization approval: no | Recommended | Table model, language model and rules |
+| **2. Which documents exist** | Authorization approval: no. Physician order: unknown | Yes, and `unknown` is a valid answer | Table model, language model and rules |
 | **3. A short note** | "Physical therapy for 8 weeks without improvement" | Optional | Only the language model |
 
 ```mermaid
@@ -27,25 +27,27 @@ The documents stay with the person. ClaimShield says **which one to look for**.
 
 ## The complete example
 
-This is what goes in for the [knee replacement in the README](../../README.md#a-simple-example), with the three parts:
+This is what goes in for the [knee replacement in the README](../../README.md#a-simple-example):
 
 ```json
 {
   "claim_id": "CLM-000123",
   "payer_type": "Commercial_HMO",
+  "provider_specialty": "Orthopedic_Surgery",
+  "place_of_service": "Outpatient_Hospital",
   "cpt_code": "27447",
+  "modifier": null,
   "primary_icd10_dx": "M17.11",
+  "primary_icd10_desc": "Primary_osteoarthritis_right_knee",
   "prior_auth_required": true,
+  "prior_auth_obtained": false,
   "prior_auth_number": null,
-  "claim_amount_usd": 23649.77,
-
   "documents": {
-    "physician_order": "yes",
     "prior_auth_approval": "no",
-    "clinical_notes": "unknown"
+    "clinical_notes": "no",
+    "physician_order": "unknown"
   },
-
-  "note": "Knee pain for two years. Physical therapy for 8 weeks without improvement."
+  "claim_amount_usd": 23649.77
 }
 ```
 
@@ -53,10 +55,51 @@ This is what goes in for the [knee replacement in the README](../../README.md#a-
 | --- | --- |
 | The claim data | "Authorization is required and the number is empty" |
 | `prior_auth_approval`: `no` | "Request the approval before sending the claim" |
-| `clinical_notes`: `unknown` | "I could not check the clinical notes. Confirm that you have them" |
-| The note | "It mentions physical therapy. Attach the record that proves it" |
+| `clinical_notes`: `no` | "Get the clinical notes. They support the request" |
+| `physician_order`: `unknown` | "I could not check the order. Confirm that you have it" |
 
-> **This is a proposal.** The parts `documents` and `note` are not in the README example yet. The practice dataset has only one number, `documentation_completeness`, with values such as 0.25. A real person does not know if a claim is "0.25 complete", but they can answer yes, no or unknown. **Maria and Juan decide it in story M-04.**
+## The list of documents
+
+Each document has one of three answers:
+
+| Answer | What it means | What ClaimShield does |
+| --- | --- | --- |
+| `yes` | A person looked and the document exists | It does not ask for it |
+| `no` | A person looked and the document does not exist | It asks the person to **get** it |
+| `unknown` | Nobody checked | It asks the person to **confirm** it. It never says that it is missing |
+
+If a document is not in the list, ClaimShield treats it as `unknown`.
+
+We begin with six names. Use them exactly like this in the examples, the model and the app:
+
+| Name | Document |
+| --- | --- |
+| `prior_auth_approval` | The payer's approval before the service |
+| `referral` | The referral from another doctor |
+| `physician_order` | The signed order for the service |
+| `clinical_notes` | The notes that explain why the patient needs it |
+| `test_results` | Laboratory or imaging results |
+| `previous_treatments` | The record of treatments already tried |
+
+A `yes` means that the document exists. It does not mean that its content is enough.
+
+**Why a list and not a number?** The practice dataset has one number, `documentation_completeness`, with values such as 0.25. A real person does not know if a claim is "0.25 complete", but they can answer yes, no or unknown. The list also says **which** document to look for.
+
+**How does the model learn the list?** We did not find it in the [public sources](../2-data/claim-sources.md), so [your own examples](../2-data/design-the-examples.md) must teach it. A written rule can also use it without any training.
+
+## The optional note
+
+A person can also add a short text:
+
+```json
+{
+  "note": "Knee pain for two years. Physical therapy for 8 weeks without improvement."
+}
+```
+
+ClaimShield could answer: "It mentions physical therapy. Attach the record that proves it."
+
+> **To decide in story M-04:** the list of documents is part of the input. The note is still a proposal, because only a language model can read it. Maria and Juan decide if the first version includes it.
 
 ## Training and using are different moments
 

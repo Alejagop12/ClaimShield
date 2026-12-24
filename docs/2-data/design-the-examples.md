@@ -29,7 +29,7 @@ Each example is one row in a spreadsheet, with three columns.
 
 ```text
 instruction: Review this medical claim before submission. Will the payer deny it? Answer only with JSON.
-input: payer: Commercial PPO | specialty: Cardiology | procedure: EXAMPLE-01 | prior auth required: yes | prior auth number: none | amount: 18000 USD
+input: payer: Commercial PPO | specialty: Cardiology | procedure: EXAMPLE-01 | prior auth required: yes | prior auth number: none | documents: prior_auth_approval = no, clinical_notes = yes, physician_order = yes | amount: 18000 USD
 ```
 
 ```json
@@ -40,7 +40,7 @@ input: payer: Commercial PPO | specialty: Cardiology | procedure: EXAMPLE-01 | p
 
 ```text
 instruction: Review this medical claim before submission. Will the payer deny it? Answer only with JSON.
-input: payer: Commercial PPO | specialty: Cardiology | procedure: EXAMPLE-01 | prior auth required: yes | prior auth number: AUTH-EXAMPLE | amount: 18000 USD
+input: payer: Commercial PPO | specialty: Cardiology | procedure: EXAMPLE-01 | prior auth required: yes | prior auth number: AUTH-EXAMPLE | documents: prior_auth_approval = yes, clinical_notes = yes, physician_order = yes | amount: 18000 USD
 ```
 
 ```json
@@ -48,6 +48,8 @@ input: payer: Commercial PPO | specialty: Cardiology | procedure: EXAMPLE-01 | p
 ```
 
 Look at the difference: only the authorization changed. Pairs like this teach the model **what matters**.
+
+The `documents` part uses [the same names and the same three answers](../1-model/what-the-model-receives.md#the-list-of-documents) in every example: `yes`, `no` or `unknown`. Write `yes` or `no` only when the source says it. If it does not, write `unknown`.
 
 ## Why this answer is shorter than the full report
 
@@ -70,6 +72,7 @@ This is the starting list. The goal is to [cover as many denial reasons as possi
 | Claim sent after the limit | CO-29 | Check the dates |
 | Duplicate claim | CO-18 or OA-18 | Do not send it again without a reason |
 | Medical need not supported | CO-50 | Identify the missing documents |
+| A document marked `unknown` | None because of this alone | Ask the person to confirm it, and do not say that it is missing |
 | Complete claim | None | Send it as it is |
 
 Confirm the meaning of each code in the [official X12 list](https://x12.org/codes/claim-adjustment-reason-codes) before you create examples. The list has its own terms of use, so write short descriptions in your own words.

@@ -94,6 +94,12 @@ The output format is defined in `docs/1-model/output-report.md`. The README show
 - `requires_appeal_letter` is `"yes"` or `"no"`.
 - The first version of the app has no username or password.
 
+The input has a format too. It is defined in `docs/1-model/what-the-model-receives.md`, and the README shows the same JSON.
+
+- `documents` is a list of names with `"yes"`, `"no"` or `"unknown"`. Do not go back to a completeness number.
+- `unknown` means that nobody checked. Never report that document as missing: ask the person to confirm it.
+- Never invent a `yes` or a `no` that the source does not say.
+
 ## Rule 6: documentation
 
 - Update the matching page in `docs/` in the same change.

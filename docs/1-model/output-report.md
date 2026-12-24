@@ -83,7 +83,7 @@ These fields turn a prediction into something a billing team can act on.
 | `amount_at_risk`, `currency` | number, string | 82.4% on a $40 claim does not have the same priority as on an $18,000 claim | Claim |
 | `recommended_action` | enum | Says what to do next, more precisely than "appeal" | Model, checked by rules |
 | `fields_to_correct` | array of objects | Gives the exact field, its current value and the rule violated | Rules |
-| `missing_evidence` | array of strings | Lists documents needed for authorization or appeal | Model, checked by rules |
+| `missing_evidence` | array of strings | Lists documents to get (marked `no`) or to confirm (marked `unknown`) in [the input](what-the-model-receives.md#the-list-of-documents) | Model, checked by rules |
 | `model_confidence`, `uncertainty` | number, 0 to 1 | Separates a solid 82% from an 82% based on incomplete data or a new payer. `uncertainty` is 1 minus the confidence | App |
 | `appeal_window_days`, `appeal_deadline` | integer, date | Prevents losing an appeal because the time ran out | Rules |
 | `payer_id`, `rule_segment` | string | CO-197 and CO-16 patterns change by payer, contract and plan | Claim and rules |
@@ -128,7 +128,7 @@ A person must be able to check each reason in the claim. The current fields alre
 | --- | --- |
 | No prior authorization | `fields_to_correct` shows `prior_auth_number` with the value `null` |
 | The payer requires it | `top_explanations` shows the source `deterministic_rule` |
-| The notes do not mention an approval | `top_explanations` shows the source `llm_extractor` |
+| The notes do not mention an approval | `top_explanations` shows the source `llm_extractor`. It needs a text, so it appears only when the person adds a note |
 
 If a reason has no proof in the claim or in a rule, the app must not show it as a fact. It sets `requires_human` to `true`.
 

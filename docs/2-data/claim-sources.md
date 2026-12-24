@@ -113,6 +113,8 @@ We calculated these numbers from the 2027 file, which contains data from 2025. T
 | 6. DE-SynPUF | Diagnosis, procedure, year | Result of the line | Processing code and paid amounts |
 | 7 and 8. Rules | A synthetic claim that follows or breaks one rule | The rule and the correction | The name of the rule |
 
+**What about the `documents` list?** Mark `yes` or `no` only if the source says it before the decision. If it does not, use `unknown`. In CERT, "No Documentation" is the **answer** of the reviewer, so it never goes in `input`.
+
 Source 4 does not create rows. It decides the **mixture**: how many examples of each reason we include.
 
 [See this step by step with two real cases](two-real-cases.md).

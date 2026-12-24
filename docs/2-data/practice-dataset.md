@@ -54,7 +54,7 @@ flowchart TD
 | `test` | 200 |
 
 5. **Create `instruction`** with the same sentence in every row: `Review this medical claim before submission. Will the payer deny it? Answer only with JSON.`
-6. **Create `input`** by joining these columns with their names: `payer_type`, `provider_specialty`, `cpt_code`, `modifier`, `primary_icd10_dx`, `prior_auth_required`, `prior_auth_obtained`, `documentation_completeness` and `claim_amount_usd`.
+6. **Create `input`** by joining these columns with their names: `payer_type`, `provider_specialty`, `cpt_code`, `modifier`, `primary_icd10_dx`, `prior_auth_required`, `prior_auth_obtained`, `documentation_completeness` and `claim_amount_usd`. The number `documentation_completeness` is only for this practice. ClaimShield uses [a list of documents](../1-model/what-the-model-receives.md#the-list-of-documents) instead. Do not turn the number into `yes` or `no` answers: 0.25 does not say which document is missing, so we would be inventing it.
 7. **Create `output`** as JSON:
 
 | Field in `output` | Paid claim | Denied claim |

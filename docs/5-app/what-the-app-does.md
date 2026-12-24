@@ -64,6 +64,12 @@ It appears the first time, or when something is missing.
 │  │ }                                                      │  │
 │  └────────────────────────────────────────────────────────┘  │
 │                                                              │
+│   Which documents do you have?                               │
+│                                                              │
+│   Authorization approval    ( ) Yes   (●) No   ( ) Not sure  │
+│   Clinical notes            ( ) Yes   (●) No   ( ) Not sure  │
+│   Physician order           ( ) Yes   ( ) No   (●) Not sure  │
+│                                                              │
 │   [ Open file ]    [ Use an example ]      [ Check claim ]   │
 │                                                              │
 │   Your claim stays on this computer.                         │
@@ -71,6 +77,8 @@ It appears the first time, or when something is missing.
 ```
 
 **Use an example** loads a synthetic claim, so a new person can try the app without looking for data.
+
+**Which documents do you have?** Each answer goes into the `documents` part of the claim: Yes is `yes`, No is `no` and Not sure is `unknown`. Every document begins in **Not sure**, because nobody has checked it yet. [See the complete list](../1-model/what-the-model-receives.md#the-list-of-documents)
 
 ## Screen 3: see the result
 

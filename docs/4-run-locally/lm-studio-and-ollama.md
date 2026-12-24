@@ -71,13 +71,13 @@ Use **exactly** the same instruction as in training:
 ```text
 Review this medical claim before submission. Will the payer deny it? Answer only with JSON.
 
-payer: Commercial HMO | specialty: Orthopedic Surgery | procedure: 27447 | modifier: none | diagnosis: M17.11 | prior auth required: yes | prior auth obtained: no | documentation completeness: 0.25 | amount: 23649.77 USD
+payer: Commercial HMO | specialty: Orthopedic Surgery | procedure: 27447 | modifier: none | diagnosis: M17.11 | prior auth required: yes | prior auth obtained: no | documents: prior_auth_approval = no, clinical_notes = no, physician_order = unknown | amount: 23649.77 USD
 ```
 
 It should return the short answer it learned:
 
 ```json
-{"expected_outcome":"denied","probable_codes":["CO-197"],"key_factors":["no prior authorization"],"missing_evidence":["prior authorization approval"],"recommended_action":"request_prior_auth"}
+{"expected_outcome":"denied","probable_codes":["CO-197"],"key_factors":["no prior authorization"],"missing_evidence":["prior authorization approval","clinical notes","physician order"],"recommended_action":"request_prior_auth"}
 ```
 
 This is the expected format, not a real result. The ClaimShield app will use this answer to create the [complete report](../1-model/output-report.md).

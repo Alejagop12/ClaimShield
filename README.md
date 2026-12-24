@@ -59,14 +59,18 @@ A claim for a knee replacement. The payer requires prior authorization, and nobo
   "prior_auth_required": true,
   "prior_auth_obtained": false,
   "prior_auth_number": null,
-  "documentation_completeness": 0.25,
+  "documents": {
+    "prior_auth_approval": "no",
+    "clinical_notes": "no",
+    "physician_order": "unknown"
+  },
   "claim_amount_usd": 23649.77
 }
 ```
 
-**Where it comes from:** [DenialIQ: 120K Medical Claims](https://www.kaggle.com/datasets/nudratabbas/denialiq-120k-medical-claims-x12-denial-codes) on Kaggle, a public dataset of synthetic claims ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). We selected some of its columns and replaced the long identifier `5cb084ef-93e6-4fb8-83b9-9db92446bd87` with a short one. No real patient is involved.
+**Where it comes from:** [DenialIQ: 120K Medical Claims](https://www.kaggle.com/datasets/nudratabbas/denialiq-120k-medical-claims-x12-denial-codes) on Kaggle, a public dataset of synthetic claims ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). We selected some of its columns and made two changes: a short identifier replaces `5cb084ef-93e6-4fb8-83b9-9db92446bd87`, and the `documents` list, which we wrote for this example, replaces the number `documentation_completeness: 0.25`. No real patient is involved.
 
-**What about the medical documents?** The model does not receive them in the first version. It receives the claim data and tells you which document to look for. [See exactly what goes in](docs/1-model/what-the-model-receives.md), or follow [two real cases](docs/2-data/two-real-cases.md).
+**What about the medical documents?** The model does not receive them in the first version. A person marks each one as `yes`, `no` or `unknown`, and ClaimShield tells you which one to get or confirm. [See exactly what goes in](docs/1-model/what-the-model-receives.md), or follow [two real cases](docs/2-data/two-real-cases.md).
 
 ### 2. How we ask
 
@@ -119,6 +123,8 @@ Review this medical claim before submission. Will the payer deny it? Answer only
 ```
 
 In plain words: *this claim will probably be denied because the authorization is missing. There are $23,649.77 at risk. Request the authorization before sending it.*
+
+The report lists the documents marked `no`, to get them, and the ones marked `unknown`, to confirm them. An explanation with the source `llm_extractor` needs a text, so it appears only when the person adds [a short note](docs/1-model/what-the-model-receives.md#three-things-can-go-in).
 
 The dataset records this claim with code CO-16. It does not use CO-197, the specific code for missing authorization, so we will teach it with [our own examples](docs/2-data/design-the-examples.md).
 
