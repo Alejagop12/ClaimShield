@@ -41,11 +41,23 @@ The final model is called **ClaimShield**. Its base model is chosen by Maria, us
 
 ## Rule 2: one stage at a time
 
-1. Denial risk model. **This is the current stage.**
-2. Windows and Mac app.
-3. Appeal letter model.
+1. Denial risk model (Epic 1). **This is the current stage.**
+2. Windows and Mac app (Epic 2).
+3. Appeal letter model (Epic 4).
+
+The scientific paper (Epic 3) uses the results of stage 1. Its reading and planning can advance at the same time.
 
 Do not start a later stage unless Maria asks for it.
+
+## Epics and stories
+
+The work is organized in GitHub epics and learning stories. The map is in `docs/project-plan.md`.
+
+- Work on one story at a time. Read the complete issue before starting and explain it to Maria in simple words.
+- Every epic, story or task that you create must say **what is done, why, what she will learn, how to check it** and one question to explain it back. Use the templates in `.github/ISSUE_TEMPLATE/`. Never create a task with only a technical title.
+- Do the steps with her. Mark a step as finished only after showing the result.
+- When a story ends, write a short comment in the issue: what was done, why, what was learned and what is still open. Ask before publishing it.
+- Close a story only when its checks are complete and Maria says that she understands it.
 
 ## Rule 3: no real patient data
 

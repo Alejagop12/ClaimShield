@@ -16,7 +16,7 @@ ClaimShield is an AI model for US medical claims, designed to run on your own co
 [![License](https://img.shields.io/badge/license-Apache--2.0-2563EB)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/Alejagop12/ClaimShield?logo=github)](https://github.com/Alejagop12/ClaimShield)
 
-[Example](#a-simple-example) · [Report fields](#what-each-field-means) · [How it works](#how-it-works) · [The model](#the-model) · [App](#the-windows-and-mac-app) · [Roadmap](#roadmap) · **[Learn step by step](docs/README.md)**
+[Example](#a-simple-example) · [Report fields](#what-each-field-means) · [How it works](#how-it-works) · [The model](#the-model) · [App](#the-windows-and-mac-app) · [Roadmap](#roadmap) · **[Learn step by step](docs/README.md)** · **[Project plan](docs/project-plan.md)**
 
 </div>
 
@@ -214,21 +214,27 @@ This repository also teaches how to do it, from the first idea to the app. No pr
 | **[4. Local use](docs/4-run-locally/lm-studio-and-ollama.md)** | LM Studio, Ollama and [publishing](docs/4-run-locally/publish-the-model.md) |
 | **[5. App](docs/5-app/what-the-app-does.md)** | Screens, messages and [construction](docs/5-app/how-the-app-is-built.md) |
 | **[6. Appeal letter](docs/6-appeal-letter/notes.md)** | Notes about a future model |
+| **[7. Scientific paper](docs/7-paper/plan-the-paper.md)** | How to turn the trainings into evidence |
 
 [Complete map](docs/README.md) · [Glossary](docs/glossary.md) · [Common problems](docs/troubleshooting.md)
 
 ## Roadmap
 
 ```mermaid
-flowchart LR
-    A["1. Denial risk model<br/>NOW"] --> B["2. Windows and<br/>Mac app"] --> C["3. Appeal letter<br/>model"]
+flowchart TD
+    A["Epic 1: Denial risk model<br/>NOW"] --> B["Epic 2: Windows and Mac app"]
+    A --> C["Epic 3: Scientific paper"]
+    B --> D["Epic 4: Appeal letter model"]
 ```
 
-| Stage | It is finished when |
+The work is divided into epics and small stories. Each story explains **what** is done, **why**, and what can be learned from it. [See the complete plan](docs/project-plan.md).
+
+| Epic | It is finished when |
 | --- | --- |
 | **1. Denial risk model** | It passes our test and works in Ollama and LM Studio |
 | **2. App** | A person from billing can check a claim without help |
-| **3. Appeal letter** | An expert can approve a draft in which every fact has evidence |
+| **3. Scientific paper** | The results can be repeated by others and the paper is submitted |
+| **4. Appeal letter** | An expert can approve a draft in which every fact has evidence |
 
 ## Privacy and limits
 

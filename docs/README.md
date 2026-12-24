@@ -2,7 +2,9 @@
 
 These pages explain how ClaimShield is built, from the first idea to the app. They are written for Maria and for anyone who is new to machine learning. You do not need to know how to program to begin.
 
-Read them in order the first time. Later, use them as a reference.
+**Ready to work?** Open the [project plan](project-plan.md). It divides everything into small stories that tell you what to do and why.
+
+Read the pages in order the first time. Later, use them as a reference.
 
 ```mermaid
 flowchart TD
@@ -44,6 +46,12 @@ flowchart TD
 | --- | --- |
 | [What the app does](5-app/what-the-app-does.md) | Describe every screen, message and limit |
 | [How the app is built](5-app/how-the-app-is-built.md) | Understand its parts and the order to build them |
+
+## The scientific paper
+
+| Page | What you will be able to do |
+| --- | --- |
+| [Plan the paper](7-paper/plan-the-paper.md) | Turn the trainings into evidence that others can check |
 
 ## Stage 3: later
 

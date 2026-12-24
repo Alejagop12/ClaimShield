@@ -61,4 +61,4 @@ The report already contains what the letter will need:
 
 ---
 
-← [How the app is built](../5-app/how-the-app-is-built.md) · [All pages](../README.md)
+← [How the app is built](../5-app/how-the-app-is-built.md) · [All pages](../README.md) · [Plan the scientific paper](../7-paper/plan-the-paper.md) →
