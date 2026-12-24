@@ -105,6 +105,21 @@ So a test of 60 steps is almost two complete passes.
 
 This is why we keep a separate validation and test group.
 
+## Train with recent data
+
+Payers change their rules, and codes change every year. A model trained with old claims learns rules that no longer exist.
+
+We measured it with real Medicare claims, always testing with 2026:
+
+| Trained with | Result in 2026 (AUC) |
+| --- | --- |
+| 2012 to 2014 | 0.57 |
+| 2023 to 2025 | **0.72** |
+
+0.50 is a coin toss and 1.00 is perfect. It was the same model and the same amount of data. Only the years changed. It was one run for each period. [See the four periods](../2-data/claim-sources.md#recent-data-teaches-more)
+
+**What to do:** give priority to the newest years, test with the last one, and train again when a source publishes a new file.
+
 ## Why do we need a GPU?
 
 Training repeats an enormous number of multiplications. A normal processor does few at a time. A **GPU** does thousands at once. It also needs its own memory, called **VRAM**, to hold the model. Colab and Kaggle let you use one through the internet, so you do not have to buy it.

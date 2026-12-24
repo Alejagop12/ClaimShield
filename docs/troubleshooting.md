@@ -38,7 +38,7 @@ Find what you see on the screen. If it is not here, copy the complete message an
 | It writes text around the JSON | It appears in the examples, or the format is not enforced | Clean the outputs and use structured output |
 | It writes its reasoning first | The base has a thinking mode | Turn that mode off |
 | It never stops writing | The chat format is wrong | See [LM Studio and Ollama](4-run-locally/lm-studio-and-ollama.md#the-answers-are-different-from-the-ones-in-training) |
-| The test is almost perfect | Data leakage or repeated claims | Check the [examples](2-data/design-the-examples.md#five-rules) |
+| The test is almost perfect | Data leakage or repeated claims | Check the [examples](2-data/design-the-examples.md#seven-rules) |
 | It is very slow on my computer | Not enough memory | Close programs or consider a smaller base |
 
 ## Git and GitHub

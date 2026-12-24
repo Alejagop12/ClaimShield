@@ -120,6 +120,18 @@ These fields turn a prediction into something a billing team can act on.
 - **`risk_level`:** we can begin with low below 30, medium from 30 to 59.9, and high from 60. These limits are a proposal. They must be reviewed with test results and the real cost of a mistake.
 - **`requires_human`:** we can begin with `true` when the confidence is below 0.75, the action is `escalate_to_coding`, or the model and the rules disagree.
 
+## Every reason needs its proof
+
+A person must be able to check each reason in the claim. The current fields already allow it:
+
+| Reason in `key_factors` | Proof in the report |
+| --- | --- |
+| No prior authorization | `fields_to_correct` shows `prior_auth_number` with the value `null` |
+| The payer requires it | `top_explanations` shows the source `deterministic_rule` |
+| The notes do not mention an approval | `top_explanations` shows the source `llm_extractor` |
+
+If a reason has no proof in the claim or in a rule, the app must not show it as a fact. It sets `requires_human` to `true`.
+
 ## Check your understanding
 
 1. Two claims have a probability of 82.4. One is for $40 and the other for $18,000. Which fields help you order them?

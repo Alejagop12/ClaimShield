@@ -81,6 +81,21 @@ Numbers tell you **how much** it fails. The mistakes tell you **why**. Review th
 
 Then write **new** examples of the same type. Do not copy the test claims into the training file: the model would have seen the exam.
 
+## Test what the average hides
+
+One general number can look good and hide a serious problem. Repeat the measures in these four ways:
+
+| Check | The question | How to do it |
+| --- | --- | --- |
+| **By year** | Does it still work with new claims? | Test with the newest year, which was not used in training |
+| **By payer** | Does it fail with one payer? | Calculate recall and precision for each payer that has enough claims |
+| **By proof** | Is each reason true? | Open the claim and look for the field or the sentence that supports it. Count the reasons without proof |
+| **By money** | Does it find the denials that matter? | Amount of the denials it found ÷ amount of all the denials |
+
+**Why by payer?** In the 2025 Marketplace data, we compared 122 insurers with more than 100,000 claims each. The lowest denied 2.5% of the claims, and half of the insurers were between 12% and 21%. A model that learns only the average will be wrong with many of them. Not every source includes the payer: Medicare CERT does not.
+
+**Why by proof?** A correct prediction with an invented reason is dangerous, because a person will try to fix the wrong thing.
+
 ## From an answer to a percentage
 
 The report shows `denial_probability: 82.4`. This is where it comes from:
@@ -107,6 +122,24 @@ flowchart TD
 
 A calibrated 80% means that, of 100 claims with that score, about 80 are denied. Until we check this, the app should show only `low`, `medium` or `high`.
 
+## When the model should say "I am not sure"
+
+The extremes are easier than the middle. In a quick test with real Medicare claims from 2025 and 2026, we ordered the claims by risk and divided them into ten groups:
+
+| Group | Claims with a real error |
+| --- | --- |
+| Lowest risk | 2.3% |
+| Fifth group | 16.2% |
+| Highest risk | 45.9% |
+
+Even in the highest group, more than half had no error. That is why the report includes `model_confidence` and `requires_human`.
+
+Decide with the **validation** claims:
+
+- Which scores are clear enough to order the work.
+- Which ones must go to a person.
+- What to answer when important data is missing. *"I could not check this"* is a correct answer.
+
 ## Write your goals first
 
 If you decide the goal after seeing the result, it is easy to accept any number. Complete this before the test:
@@ -115,6 +148,9 @@ If you decide the goal after seeing the result, it is easy to accept any number.
 Minimum valid JSON:
 Minimum recall:
 Minimum precision:
+Maximum reasons without proof:
+Minimum part of the money at risk that it must find:
+Scores that go to a person:
 It must beat the simple rule by:
 Mistakes that I will not accept:
 ```

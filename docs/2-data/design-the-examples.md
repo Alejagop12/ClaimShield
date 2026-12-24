@@ -74,13 +74,15 @@ This is the starting list. The goal is to [cover as many denial reasons as possi
 
 Confirm the meaning of each code in the [official X12 list](https://x12.org/codes/claim-adjustment-reason-codes) before you create examples. The list has its own terms of use, so write short descriptions in your own words.
 
-## Five rules
+## Seven rules
 
 1. **Include paid and denied claims.** If every example is denied, the model learns to always answer "denied".
 2. **Do not reveal the answer.** The outcome, the denial code and the payment date do not exist before submission. Including them is called **data leakage**. The model looks perfect in testing and fails in real work.
 3. **Be consistent.** Always use the same names. Do not mix `prior auth`, `PA` and `authorization no.` for the same field unless you want to teach those variations on purpose.
 4. **Add variety.** Change payers, amounts, specialties and the order of difficulty. One thousand copies of the same case teach one case.
-5. **Keep related claims together.** If two rows are almost equal, put both in the same group. Otherwise the test includes a question that the model already saw.
+5. **Show the differences between payers.** Write pairs with the same claim and a different payer rule: one requires authorization and the other does not. Put the rule in `input`. If the model cannot see the difference, it can only guess.
+6. **Every reason must have its proof.** Each reason in `output` must come from something written in `input`. If the claim does not say it, the answer cannot say it either.
+7. **Keep related claims together.** If two rows are almost equal, put both in the same group. Otherwise the test includes a question that the model already saw.
 
 ## The three groups
 

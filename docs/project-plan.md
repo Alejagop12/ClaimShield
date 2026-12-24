@@ -83,6 +83,8 @@ To remember the final goal, read [how ClaimShield can stand out](stand-out.md).
 | **A-08** Create the Windows and Mac installers | What packaging is. What a digital signature is. Why each system has its own rules | [#23](https://github.com/Alejagop12/ClaimShield/issues/23) |
 | **A-09** Test the app with people from billing | How to conduct a usability test. How to observe without helping. How to order the problems | [#24](https://github.com/Alejagop12/ClaimShield/issues/24) |
 | **A-10** Publish version 1.0 of the app | What a version number means. What a release is. How to receive problem reports | [#25](https://github.com/Alejagop12/ClaimShield/issues/25) |
+| **A-11** Order the claims by money at risk. *After version 1.0* | What an expected loss is. Why the highest percentage is not always the most urgent. How to combine money and dates | [#44](https://github.com/Alejagop12/ClaimShield/issues/44) |
+| **A-12** Learn from the payer's answer. *After version 1.0* | How to measure a model after publishing it. Why a prevented denial is not a mistake. How to keep only the necessary data | [#45](https://github.com/Alejagop12/ClaimShield/issues/45) |
 
 ## Epic 3: Write a scientific paper with the training results
 

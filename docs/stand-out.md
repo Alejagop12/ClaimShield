@@ -42,16 +42,16 @@ The first five came from the review of the data. The other five are new.
 
 | # | Improvement | Why: the evidence | Where |
 | --- | --- | --- | --- |
-| 1 | **Cover as many reasons as possible** | 29 reasons cover 95% of the denials in one dataset. [See the map](2-data/denial-reasons.md) | M-10 |
-| 2 | **Write examples for the reasons that are missing in the data** | DenialIQ has no CO-197, and Revenue Cycle has only 14 rows for missing authorization | M-10 |
-| 3 | **Use rules for exact checks** | A time limit or two incompatible codes do not need a prediction | M-10 |
-| 4 | **Test with real claims from new years** | Synthetic scores can be close to 100% because of one column | M-11 |
-| 5 | **Keep the questions separate** | "Denied", "with an error" and "appeal won" are different answers | M-10 |
-| 6 | **Train with recent data and repeat every year** | Testing with 2026, the AUC was 0.57 with data from 2012 to 2014, and 0.72 with 2023 to 2025 | M-11 |
-| 7 | **Learn the differences between payers** | Among 122 large Marketplace insurers, the lowest denied 2.5% of the claims. Half of them were between 12% and 21% | M-11 |
-| 8 | **Show proof and admit doubt** | In a quick test, 2.3% of the claims with the lowest risk had an error, and 45.9% of those with the highest. The middle is not clear, so a person must decide | M-12 |
-| 9 | **Order the work by money, not only by risk** | A 40% risk on $20,000 matters more than 90% on $50. Multiply the risk by the amount | App |
-| 10 | **Learn from the payer's answer** | The app can save, on the computer, if the claim was paid or denied. Then we know if ClaimShield was right | App |
+| 1 | **Cover as many reasons as possible** | 29 reasons cover 95% of the denials in one dataset. [See the map](2-data/denial-reasons.md) | [M-10](https://github.com/Alejagop12/ClaimShield/issues/10) |
+| 2 | **Write examples for the reasons that are missing in the data** | DenialIQ has no CO-197, and Revenue Cycle has only 14 rows for missing authorization | [M-10](https://github.com/Alejagop12/ClaimShield/issues/10) |
+| 3 | **Use rules for exact checks** | A time limit or two incompatible codes do not need a prediction | [M-10](https://github.com/Alejagop12/ClaimShield/issues/10) |
+| 4 | **Test with real claims from new years** | Synthetic scores can be close to 100% because of one column | [M-11](https://github.com/Alejagop12/ClaimShield/issues/11) |
+| 5 | **Keep the questions separate** | "Denied", "with an error" and "appeal won" are different answers | [M-10](https://github.com/Alejagop12/ClaimShield/issues/10) |
+| 6 | **Train with recent data and repeat every year** | Testing with 2026, the AUC was 0.57 with data from 2012 to 2014, and 0.72 with 2023 to 2025 | [How training works](3-training/how-training-works.md#train-with-recent-data) · [M-11](https://github.com/Alejagop12/ClaimShield/issues/11) |
+| 7 | **Learn the differences between payers** | Among 122 large Marketplace insurers, the lowest denied 2.5% of the claims. Half of them were between 12% and 21% | [Test by payer](3-training/test-the-model.md#test-what-the-average-hides) · [M-11](https://github.com/Alejagop12/ClaimShield/issues/11) |
+| 8 | **Show proof and admit doubt** | In a quick test, 2.3% of the claims with the lowest risk had an error, and 45.9% of those with the highest. The middle is not clear, so a person must decide | [Proof](1-model/output-report.md#every-reason-needs-its-proof) and [doubt](3-training/test-the-model.md#when-the-model-should-say-i-am-not-sure) · [M-12](https://github.com/Alejagop12/ClaimShield/issues/12), [A-06](https://github.com/Alejagop12/ClaimShield/issues/21) |
+| 9 | **Order the work by money, not only by risk** | A 40% risk on $20,000 matters more than 90% on $50. Multiply the risk by the amount | [The app](5-app/what-the-app-does.md#order-the-work-by-money) · [A-11](https://github.com/Alejagop12/ClaimShield/issues/44) |
+| 10 | **Learn from the payer's answer** | The app can save, on the computer, if the claim was paid or denied. Then we know if ClaimShield was right | [The app](5-app/what-the-app-does.md#learn-from-the-payers-answer) · [A-12](https://github.com/Alejagop12/ClaimShield/issues/45) |
 
 Improvements 6 and 8 were measured with Medicare CERT, one run each. Improvement 7 uses the Marketplace file for 2025.
 

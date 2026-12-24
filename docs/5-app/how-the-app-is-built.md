@@ -59,6 +59,8 @@ Rules do not need AI. They can start as a table that you can read and correct:
 
 *Invented values.* The **source** and the **date** are necessary: a rule without them cannot be trusted, because payers change their policies.
 
+**Payers are different.** The same procedure can need authorization with one payer and not with another. Exact differences go in this table. The model learns only the patterns that no written rule explains.
+
 **What if the rule and the model disagree?** The app shows both, sets `requires_human` to `true` and explains the reason. It does not hide the conflict.
 
 ## Which technology?
@@ -122,6 +124,7 @@ A **digital signature** proves who made the app and that nobody changed it. You 
 | Model turned off | It explains how to start it |
 | Strange answer from the model | It shows an error, not an invented result |
 | Same claim twice | It has the same `input_hash` |
+| A reason without proof | It is not shown as a fact, and the claim goes to a person |
 | Internet disconnected | It continues working |
 
 ## How to work with Claude

@@ -57,7 +57,7 @@ flowchart TD
 | It does not move | Wrong columns, or the learning rate is too low | Check the dataset preview |
 | It jumps strongly | The learning rate is too high | Change `2e-4` to `1e-4` |
 | It suddenly goes up very high, or shows `NaN` | The calculation became unstable | Stop and reduce the learning rate |
-| It is almost zero after a few steps | Repeated examples, or the answer is in the input | Look for [data leakage](../2-data/design-the-examples.md#five-rules) |
+| It is almost zero after a few steps | Repeated examples, or the answer is in the input | Look for [data leakage](../2-data/design-the-examples.md#seven-rules) |
 | Validation goes up | Memorization | Fewer epochs |
 
 ## The other charts

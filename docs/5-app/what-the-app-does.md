@@ -139,11 +139,49 @@ The app must never fill in a missing result with an invented one.
 | Included | For later | Reason to wait |
 | --- | --- | --- |
 | Paste text or open a JSON file | PDF and scanned claims | Reading documents is a different problem |
-| One claim at a time | A complete folder | First we must trust one result |
+| One claim at a time | Several claims, [ordered by money](#order-the-work-by-money) | First we must trust one result |
 | Summary and JSON | Dashboards | They need stored data |
-| Copy and save | Automatic history | It would store private data |
+| Copy and save | [The payer's answer](#learn-from-the-payers-answer), only if the person wants | It stores information, so it needs clear rules |
 | No login | Users and roles | They are needed when a team shares the app |
 | English | Other languages | First we define the content |
+
+## After the first version
+
+Two improvements come next. They wait because the first one needs a percentage that we can trust, and the second one saves information.
+
+### Order the work by money
+
+A person cannot review everything. The most urgent claim is not always the one with the highest percentage:
+
+| Claim | Risk | Amount | Expected loss = risk × amount | Order |
+| --- | --- | --- | --- | --- |
+| A | 40% | $20,000 | **$8,000** | 1 |
+| B | 82.4% | $5,000 | $4,120 | 2 |
+| C | 90% | $50 | $45 | 3 |
+
+*Invented examples.* The app will open several claims and order them this way. A close deadline can move a claim to the top. This only works after the [percentage is calibrated](../3-training/test-the-model.md#from-an-answer-to-a-percentage).
+
+### Learn from the payer's answer
+
+The best teacher is what really happened. When the payer answers, the person can mark the result:
+
+```mermaid
+flowchart TD
+    A["ClaimShield said:<br/>high risk, CO-197"] --> B["The claim was sent"]
+    B --> C["The payer answered"]
+    C --> D["The person marks:<br/>paid or denied, and the code"]
+    D --> E["The app compares<br/>and shows how often it was right"]
+    E --> F["We learn which reasons<br/>and payers need improvement"]
+```
+
+| Rule | Reason |
+| --- | --- |
+| It is optional and turned off at the beginning | The person decides |
+| It saves only `input_hash`, the prediction, the result, the code and the date | It does not need the patient's data or the complete claim |
+| It stays on the computer | It is private information |
+| The app does not train itself | A person must review the data before a new training |
+
+**Be careful with corrected claims.** If ClaimShield warned about a problem, somebody fixed it and the payer paid, the warning was useful. It was not a mistake. The app must ask: *"Did you change the claim before sending it?"*
 
 ## What it means to have no login
 
@@ -152,7 +190,7 @@ It makes the app simple, but it has consequences:
 - Anyone who can use the computer can open the app. Protect the computer with a password and disk encryption.
 - The app cannot know **who** approved a claim. That is why version 1 shows that a review is needed, but does not record an approval.
 - It must not save claims without asking.
-- Before sharing it with a team or saving a history, we must add users.
+- Before sharing it with a team or saving complete claims, we must add users.
 
 ## How we know it is finished
 

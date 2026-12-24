@@ -55,6 +55,10 @@ Here you do not need the columns `instruction`, `input` and `output`. Each claim
 | Answers | Outcome, denial code, denial category | **Never use them as input** |
 | Identifiers | `claim_id` | Remove them. They teach nothing |
 
+**Keep the year of each claim.** Use it to separate training and test: [recent data teaches more](how-training-works.md#train-with-recent-data).
+
+**Keep the payer when the source includes it.** It is how the model can learn that two payers treat the same claim differently.
+
 **A procedure code is not a number.** 27447 is not "more" than 27130. If the model treats it as a quantity, it learns nonsense.
 
 ## Two ways to train it
