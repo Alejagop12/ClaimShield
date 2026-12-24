@@ -1,0 +1,11 @@
+# Model files belong on Hugging Face
+*.gguf
+*.safetensors
+*.bin
+# Local data and secrets
+/data/
+.env
+.env.*
+kaggle.json
+.claude/settings.local.json
+.DS_Store

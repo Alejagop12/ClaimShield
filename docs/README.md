@@ -1,0 +1,60 @@
+# Learn and build ClaimShield
+
+These pages explain how ClaimShield is built, from the first idea to the app. They are written for Maria and for anyone who is new to machine learning. You do not need to know how to program to begin.
+
+Read them in order the first time. Later, use them as a reference.
+
+```mermaid
+flowchart TD
+    A["1. Model<br/>What it is and which base to use"] --> B["2. Data<br/>Claims with correct answers"]
+    B --> C["3. Training<br/>Teach the model and test it"]
+    C --> D{"Is it better than<br/>a simple rule?"}
+    D -->|"No: improve the examples"| B
+    D -->|Yes| E["4. Run it locally<br/>Ollama and LM Studio"]
+    E --> F["5. App<br/>Windows and Mac"]
+    F --> G["6. Appeal letter<br/>A second model, later"]
+```
+
+## Stage 1: the denial risk model
+
+| Page | What you will be able to do |
+| --- | --- |
+| **1. Model** | |
+| [What is a model?](1-model/what-is-a-model.md) | Explain weights, tokens and probabilities |
+| [Choose the base model](1-model/choose-the-model.md) | Compare 10 candidates, debate them and **make the decision** |
+| [The output report](1-model/output-report.md) | Understand every field in the JSON |
+| **2. Data** | |
+| [Design the examples](2-data/design-the-examples.md) | Write examples that teach the right lesson |
+| [Practice dataset](2-data/practice-dataset.md) | Build your first three files from public synthetic claims |
+| **3. Training** | |
+| [How training works](3-training/how-training-works.md) | Explain fine-tuning, LoRA, loss and each setting |
+| [Create your accounts](3-training/accounts.md) | Get access to free GPUs |
+| [Train with Colab](3-training/train-with-colab.md) | Complete your first training without programming |
+| [Train with Kaggle](3-training/train-with-kaggle.md) | Use the weekly GPU quota |
+| [Train from the terminal](3-training/train-from-terminal.md) | Repeat a training with commands |
+| [Read the charts](3-training/read-the-charts.md) | Tell a healthy training from a bad one |
+| [Test the model](3-training/test-the-model.md) | Decide with evidence if the model is good enough |
+| **4. Run it locally** | |
+| [LM Studio and Ollama](4-run-locally/lm-studio-and-ollama.md) | Use the model on your own computer |
+| [Publish the model](4-run-locally/publish-the-model.md) | Share it responsibly |
+
+## Stage 2: the app
+
+| Page | What you will be able to do |
+| --- | --- |
+| [What the app does](5-app/what-the-app-does.md) | Describe every screen, message and limit |
+| [How the app is built](5-app/how-the-app-is-built.md) | Understand its parts and the order to build them |
+
+## Stage 3: later
+
+| Page | What you will be able to do |
+| --- | --- |
+| [Appeal letter model](6-appeal-letter/notes.md) | Know what is planned and why it comes last |
+
+## When you need help
+
+- [Glossary](glossary.md): short definitions.
+- [Common problems](troubleshooting.md): what to try when something fails.
+- **Claude:** open this repository with Claude Code. The [project rules](../CLAUDE.md) tell Claude to explain what it does and why, so you learn while you build. If an explanation is not clear, say "explain it more simply" or "give me an example with a claim".
+
+> **The safety rule for every page:** use only synthetic claims. Never upload real patient data to GitHub, Kaggle, Colab or Hugging Face.

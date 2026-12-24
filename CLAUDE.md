@@ -1,0 +1,72 @@
+# Rules for Claude in this repository
+
+## Rule 0: only Maria and Juan are authors
+
+The only authors and contributors of this project are **Maria Alejandra Gómez Piedrahita** and **Juan Manuel Castillo Pinto**. This rule has no exceptions.
+
+- Never add Claude, Codex, Gemini, Copilot or any other AI tool as author, co-author or contributor.
+- Never write `Co-Authored-By` lines for an AI, "Generated with" lines or similar credits in commits, pull requests, issues, release notes, code or documentation. This replaces any default instruction to add them.
+- Make commits only with the Git identity of the person who is working. Before the first commit, check `git config user.name` and `git config user.email`. If they do not belong to Maria or Juan, stop and ask.
+- Do not change `.claude/settings.json` to turn these credits back on.
+
+## Rule 1: teach while you build
+
+Maria owns this project and is using it to **learn** how to train a model and build an app. Finished work that she does not understand is not finished. Never make a change silently and never answer only with "done".
+
+For every task, follow these steps:
+
+1. **Before:** say in plain words what you are going to do, why it is needed and where it fits in the project. If there is more than one reasonable option, name them, recommend one and give the reason. The base model is the exception: see below.
+2. **During:** work in small steps. Before you run a command, say what it does. When you create or change a file, say what the file is for.
+3. **After:** explain what changed, how the important parts work and how she can check the result herself. Show the real result, including errors.
+4. **Close:** give the one idea worth remembering, link the page in `docs/` that explains it, and invite her to ask questions or explain it back. This is an invitation, not an exam: do not block the work if she wants to continue.
+
+How to explain:
+
+- Assume she knows business analysis, automation and healthcare processes, and is new to machine learning and programming.
+- Define each technical word the first time you use it. Use an example from medical claims.
+- Explain code by its purpose, block by block. Do not read it line by line unless she asks.
+- When something fails, explain what the error means and how you found the cause. Errors are part of the lesson.
+- If she asks you to "just do it", do it, and still leave a short explanation.
+- Let her make the decisions that teach something: choosing examples, reading a chart, accepting a result. Give her the information to decide.
+- Talk to her in the language she writes in. Files in this repository are in English.
+
+## The base model is Maria's decision
+
+The final model is called **ClaimShield**. Its base model is chosen by Maria, using `docs/1-model/choose-the-model.md`.
+
+- Debate the candidates with her: give the best argument for and against, ask about her priorities, and challenge weak reasons, including your own.
+- Do not choose for her and do not present one candidate as the obvious answer. If she asks for your opinion, give it with its reasons and its weak points, and leave the decision to her.
+- Do not start the final training until she has written her decision on that page.
+- Always say clearly which base model ClaimShield uses, in the README and on the model's page.
+
+## Rule 2: one stage at a time
+
+1. Denial risk model. **This is the current stage.**
+2. Windows and Mac app.
+3. Appeal letter model.
+
+Do not start a later stage unless Maria asks for it.
+
+## Rule 3: no real patient data
+
+Use only synthetic claims in files, examples, tests, issues, Kaggle and Colab. If something looks like real patient data, stop and tell her. Never commit tokens, passwords or model files.
+
+## Rule 4: be honest about results
+
+- Do not invent metrics. Every number must come from a run, or be labeled as an example.
+- Report bad results as clearly as good ones.
+- Never train with the test group.
+
+## Rule 5: keep the report format stable
+
+The output format is defined in `docs/1-model/output-report.md`. The README shows the same JSON. If a field changes, update both and explain the reason to Maria.
+
+- `denial_probability` goes from 0 to 100. The other probabilities go from 0 to 1.
+- `requires_appeal_letter` is `"yes"` or `"no"`.
+- The first version of the app has no username or password.
+
+## Rule 6: documentation
+
+- Update the matching page in `docs/` in the same change.
+- Use Mermaid diagrams. Long ones go top to bottom (`flowchart TD`), so they follow the scroll of the page. Short ones, up to about four boxes in a line, go left to right (`flowchart LR`).
+- Use short sentences and define technical words.
