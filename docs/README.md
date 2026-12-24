@@ -55,6 +55,14 @@ flowchart TD
 | [What the app does](5-app/what-the-app-does.md) | Describe every screen, message and limit |
 | [How the app is built](5-app/how-the-app-is-built.md) | Understand its parts and the order to build them |
 
+## Proposals to analyze
+
+These are ideas, not decisions. Maria analyzes them and accepts, changes or rejects each part.
+
+| Proposal | Status |
+| --- | --- |
+| [Juan proposes: distill five models to create ClaimShield](proposals/juan-five-teachers.md) | Waiting for Maria's analysis |
+
 ## The scientific paper
 
 | Page | What you will be able to do |
