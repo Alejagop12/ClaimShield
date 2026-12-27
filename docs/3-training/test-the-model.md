@@ -155,6 +155,19 @@ It must beat the simple rule by:
 Mistakes that I will not accept:
 ```
 
+### Goals for the practice model
+
+Maria wrote these goals on December 27, 2026, before training CatBoost with [DenialIQ](../2-data/practice-dataset.md). They are only for the practice model, not for ClaimShield 1.0.
+
+```text
+Minimum recall: 80%
+Minimum precision: 50%
+Priority: find more denials, even with more false alarms
+Prediction: without documentation_completeness, the most important column will be prior_auth_obtained
+```
+
+**Why a minimum precision?** In the validation group, 34% of the claims were denied. Marking every claim would find all the denials, but only 34% of the alerts would be correct.
+
 ## Record every test
 
 | Run | Date | Base model | Test claims | Valid JSON | Recall | Precision | Correct code | Decision |
