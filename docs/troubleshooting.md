@@ -45,6 +45,7 @@ Find what you see on the screen. If it is not here, copy the complete message an
 
 | Problem | Cause | What to do |
 | --- | --- | --- |
+| The terminal does not recognize `git` | Git is not installed, or VS Code was open during the installation | Install [Git](https://git-scm.com/downloads), then close VS Code completely and open it again |
 | An AI tool appears as co-author | A tool added a credit line to the commit | Do not send it. Ask Claude to remove the line and follow [Rule 0](../CLAUDE.md) |
 | GitHub rejects a large file | Model files are too big | Publish them on Hugging Face |
 | I put a token in a file | It was saved by mistake | Delete the token in the service immediately and create another. Deleting the file is not enough |
