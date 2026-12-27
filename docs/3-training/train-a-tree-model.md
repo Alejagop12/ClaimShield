@@ -104,6 +104,60 @@ A tree model can show how much each column influenced one claim. A common method
 
 **Always look at the importance of the columns before celebrating.** In our practice test, one column had 98.6% of the importance. The model was not smart: it had [found the trick](../1-model/choose-the-model.md#we-measured-nine-table-models).
 
+## Our practice results
+
+Maria trained these models on December 27, 2026 with [DenialIQ](../2-data/practice-dataset.md), which is synthetic. All the numbers come from the **validation** group, one run each. The test group was not used: it is kept for story M-09. Validation also decided when to stop the training and the alert limit, so these numbers can be slightly optimistic.
+
+### Model A: will it be denied?
+
+14,397 claims, 4,965 of them denied. The [goals](test-the-model.md#goals-for-the-practice-model) were 80% recall and 50% precision.
+
+| Option | Alerts | Recall | Precision | Goals met |
+| --- | --- | --- | --- | --- |
+| Rule: authorization required and missing | 788 | 15.9% | 100% | No |
+| CatBoost with `documentation_completeness` | 4,965 | 100% | 100% | Yes, but misleading |
+| CatBoost without it, limit 0.5 | 1,259 | 25.4% | 100% | No |
+| CatBoost without it, limit lowered to reach 80% recall | 10,584 | 80.0% | 37.5% | No |
+
+- With `documentation_completeness`, that column had 99.1% of the importance.
+- Without it, `prior_auth_obtained` had 94.0%, as Maria predicted. The AUC was 0.65.
+- In 471 claims, authorization was not required but was marked as not obtained. All were denied. This looks like an artifact of the synthetic data.
+
+### Model B: with which code?
+
+4,965 denied claims and 15 possible codes, without `documentation_completeness`.
+
+| | CatBoost | Always the most common codes |
+| --- | --- | --- |
+| The first code is correct | 18.0% | 12.3% |
+| The correct code is in the first three | 48.2% | 35.0% |
+
+When the authorization was not marked as missing, CatBoost was correct in 15.0% of the claims, the same as repeating one code. The columns do not contain the evidence for the other reasons, such as previous claims or coverage dates.
+
+### Output C: is an appeal letter needed?
+
+**Decision by Maria, December 27, 2026: use a rule, not a model.**
+
+| Denial category | `requires_appeal_letter` |
+| --- | --- |
+| Duplicate or late claim | `"no"` |
+| All the others | `"yes"` |
+
+**Still open:**
+
+- The rule needs the denial reason, and model B is usually wrong about it. For now, use the rule only with a confirmed reason.
+- Real cases can have exceptions. For example, a late claim may be appealed with proof that it was sent on time. The exceptions are not defined yet.
+
+### Repeat it
+
+```text
+python training/train_catboost.py with
+python training/train_catboost.py without
+python training/train_code_model.py
+```
+
+Put `claims_main.csv` and `train_test_split.csv` in the `data` folder first. We used Python 3.12, CatBoost 1.2.10, pandas 3.1.2 and scikit-learn 1.10.0.
+
 ## From the tree model to the app
 
 A tree model is a small file. It does not go to Ollama or LM Studio. The app loads it directly. CatBoost can [save it in several formats](https://catboost.ai/docs/en/concepts/python-reference_catboost_save_model). We will choose one after deciding the technology of the app, and check that both give the same results.
